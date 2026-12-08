@@ -17,6 +17,7 @@ created: 2026-10-15
   - 🟡 [[Concatenation of Array|1929. 数组串联 Concatenation of Array]]: 下标映射 `ans[i + n] = nums[i]`，环形数组技巧的入门 Index mapping with `ans[i + n] = nums[i]`, a first look at the circular-array trick · Easy
 - 👉👈 双指针 Two Pointers:
   - 🟡 [[Remove Element|27. 移除元素 Remove Element]]: 快慢指针原地过滤，慢指针写、快指针读 Filter in place with fast/slow pointers: the slow one writes, the fast one reads · Easy
+  - 🟡 [[Merge Sorted Array|88. 合并两个有序数组 Merge Sorted Array]]: 从后往前合并，较大的放进 `nums1` 末尾的空位，不覆盖未读的数 Merge from the back, putting the larger value into `nums1`'s free tail so nothing unread is overwritten · Easy
 - 📚 栈 Stack:
   - 🟡 [[Baseball Game|682. 棒球比赛 Baseball Game]]: 栈模拟：数字压栈，`C` 弹栈，`D` 和 `+` 读栈顶的一两个数 Simulate with a stack: push numbers, pop on `C`, read the top one or two on `D` and `+` · Easy
   - 🟡 [[Valid Parentheses|20. 有效的括号 Valid Parentheses]]: 左括号压入对应的右括号，右括号弹栈比较，最后栈必须为空 Push the matching closer for each opener, pop and compare on each closer, and end with an empty stack · Easy
@@ -38,6 +39,7 @@ created: 2026-10-15
   - 🟡 [[Climbing Stairs|70. 爬楼梯 Climbing Stairs]]: 看最后一步得到 `f(n) = f(n - 1) + f(n - 2)`，用数组记住算过的结果 The last step gives `f(n) = f(n - 1) + f(n - 2)`, and an array remembers computed results · Easy
 - 🔢 排序 Sorting:
   - 🟡 [[Insertion Sort|插入排序题 Insertion Sort (NeetCode)]]: 左边有序，新元素向左冒泡，只在 key 严格更大时交换以保持稳定；每轮复制快照 Keep the left part sorted and bubble each new element left, swapping only when the key is strictly greater to stay stable; copy a snapshot each round · Easy
+  - 🟡 [[Merge Sort|归并排序题 Merge Sort (NeetCode)]]: 对半拆、递归排、三指针合并，相等取左保证稳定；`subList` 要复制一份 Split in half, sort each half, merge with three pointers, taking the left on ties for stability; copy each `subList` · Medium
 - 🔙 回溯 Backtracking:
 - ⛰️ 堆 Heap / Top-K:
 - 🏗️ 设计 Design:

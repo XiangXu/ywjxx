@@ -175,6 +175,7 @@ int fib(int n, int[] memo) {          // memo 长度 n + 1，初始全 0 memo ha
 | ✅ [[Climbing Stairs\|70. 爬楼梯 Climbing Stairs]] | 重复子问题、记忆化 repeated subproblems, memoization | Easy |
 | 509. Fibonacci Number | 重复子问题、记忆化 repeated subproblems, memoization | Easy |
 | 24. Swap Nodes in Pairs | 和 206 类似，先处理后面再接自己 a similar shape to 206 | Medium |
+| ✅ [[Merge Sort\|归并排序题 Merge Sort (NeetCode)]] | 两分支递归，两个调用都返回后再合并 two-branch recursion, merging after both calls return | Medium |
 | 50. Pow(x, n) | 分治，O(log n) divide and conquer | Medium |
 
 ## 9. 🔗 相关 Related

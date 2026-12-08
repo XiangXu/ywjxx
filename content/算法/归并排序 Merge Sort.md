@@ -60,18 +60,33 @@ publish: true
 递推式是 T(n) = 2T(n/2) + O(n)。一共 log₂ n 层，每一层所有子数组的合并加起来正好处理 n 个元素，所以总共 O(n log n)。拆分方式和数据无关，所以基本版的最好、平均、最坏都一样。
 The recurrence is T(n) = 2T(n/2) + O(n). There are log₂ n levels, and the merges on each level touch exactly n elements in total, so the whole sort is O(n log n). The split never depends on the data, so for the basic version best, average and worst case are the same.
 
+- **层数 Levels:** 每往下一层长度减半，n/2ˣ = 1 ⇒ x = log₂ n。n 不是 2 的幂时两半差一个元素，层数是 ⌈log₂ n⌉。
+  Each level halves the length: n/2ˣ = 1 ⇒ x = log₂ n. When n isn't a power of two the halves differ by one and there are ⌈log₂ n⌉ levels.
+- **调用顺序 Call order:** 课程的例子，奇数长度时左半多一个元素。每个 `merge` 都要等两次递归调用返回后才执行，所以合并按 ①→④ 的顺序从下往上发生。
+  The lesson's example; with an odd length the left half gets the extra element. Each `merge` runs only after both recursive calls return, so merges happen bottom-up in the order ①→④.
+
+```text
+mergeSort [3 2 4 1 6]
+├─ mergeSort [3 2 4]
+│  ├─ mergeSort [3 2]  →  [3] [2]  →  merge → [2 3]      ①
+│  ├─ mergeSort [4]                                      (base case)
+│  └─ merge [2 3] + [4] → [2 3 4]                        ②
+├─ mergeSort [1 6]     →  [1] [6]  →  merge → [1 6]      ③
+└─ merge [2 3 4] + [1 6] → [1 2 3 4 6]                   ④
+```
+
 > [!example] 最后一次合并 The final merge: `[2 4 5 7]` + `[1 2 3 6]`
 >
-> | 左 Left `i` | 右 Right `j` | 取 Take | 结果 Result |
-> | --- | --- | --- | --- |
-> | 2 | 1 | 1（右 right） | `[1]` |
-> | 2 | 2 | 2（左，相等取左 left, tie → left） | `[1 2]` |
-> | 4 | 2 | 2（右 right） | `[1 2 2]` |
-> | 4 | 3 | 3（右 right） | `[1 2 2 3]` |
-> | 4 | 6 | 4（左 left） | `[1 2 2 3 4]` |
-> | 5 | 6 | 5（左 left） | `[1 2 2 3 4 5]` |
-> | 7 | 6 | 6（右 right） | `[1 2 2 3 4 5 6]` |
-> | 7 | 空 done | 左边剩下的 rest of left | `[1 2 2 3 4 5 6 7]` |
+> | 左 Left `i` | 右 Right `j` | 取 Take                            | 结果 Result         |
+> | ----------- | ------------ | ---------------------------------- | ------------------- |
+> | 2           | 1            | 1（右 right）                      | `[1]`               |
+> | 2           | 2            | 2（左，相等取左 left, tie → left） | `[1 2]`             |
+> | 4           | 2            | 2（右 right）                      | `[1 2 2]`           |
+> | 4           | 3            | 3（右 right）                      | `[1 2 2 3]`         |
+> | 4           | 6            | 4（左 left）                       | `[1 2 2 3 4]`       |
+> | 5           | 6            | 5（左 left）                       | `[1 2 2 3 4 5]`     |
+> | 7           | 6            | 6（右 right）                      | `[1 2 2 3 4 5 6]`   |
+> | 7           | 空 done      | 左边剩下的 rest of left            | `[1 2 2 3 4 5 6 7]` |
 
 ## 4. 💻 模板代码 Code Template
 
@@ -126,11 +141,11 @@ static void mergeSortBottomUp(int[] a) {
 
 ## 5. ⏱️ 复杂度 Complexity
 
-| 情况 Case | ⏱️ Time | 为什么 Why |
-| --- | --- | --- |
-| 最好 Best | O(n log n) | 照样拆到底；加了跳过，已有序的输入降到 O(n) It still splits all the way down; with the skip, sorted input drops to O(n) |
-| 平均 Average | O(n log n) | 每层 O(n)，共 log n 层 log n levels, O(n) each |
-| 最坏 Worst | O(n log n) | 拆分和数据无关 the split ignores the data |
+| 情况 Case    | ⏱️ Time    | 为什么 Why                                                                                                              |
+| ------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 最好 Best    | O(n log n) | 照样拆到底；加了跳过，已有序的输入降到 O(n) It still splits all the way down; with the skip, sorted input drops to O(n) |
+| 平均 Average | O(n log n) | 每层 O(n)，共 log n 层 log n levels, O(n) each                                                                          |
+| 最坏 Worst   | O(n log n) | 拆分和数据无关 the split ignores the data                                                                               |
 
 - 🗄️ **数组空间 Array space:** 临时数组 O(n)，自顶向下另有递归栈 O(log n) Buffer O(n), plus a recursion stack O(log n) for top-down
 - 🗄️ **链表空间 List space:** 自顶向下 O(log n) 递归栈，自底向上 O(1) Top-down O(log n) stack, bottom-up O(1)
@@ -139,13 +154,13 @@ static void mergeSortBottomUp(int[] a) {
 - **标准版不自适应 Not adaptive in its basic form:** 已有序也要 O(n log n)；加上 `a[mid] <= a[mid + 1]` 的跳过后，已有序的输入降到 O(n)。
   Sorted input still costs O(n log n); with the `a[mid] <= a[mid + 1]` skip, already sorted input drops to O(n).
 
-| 对比 Compare | 归并 Merge sort | 快排 Quicksort | 插入 Insertion sort |
-| --- | --- | --- | --- |
-| 最坏 Worst | O(n log n) | O(n²) | O(n²) |
-| 平均 Average | O(n log n) | O(n log n) | O(n²) |
-| 额外空间 Extra space | O(n) | 平均 O(log n) Average O(log n) | O(1) |
-| 稳定 Stable | ✅ | ❌ | ✅ |
-| 擅长 Good at | 链表、稳定、外部排序 Lists, stability, external sorting | 数组上平均通常最快 usually fastest on average for arrays | 小数组、几乎有序 small or nearly sorted input |
+| 对比 Compare         | 归并 Merge sort                                         | 快排 Quicksort                                           | 插入 Insertion sort                           |
+| -------------------- | ------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------- |
+| 最坏 Worst           | O(n log n)                                              | O(n²)                                                    | O(n²)                                         |
+| 平均 Average         | O(n log n)                                              | O(n log n)                                               | O(n²)                                         |
+| 额外空间 Extra space | O(n)                                                    | 平均 O(log n) Average O(log n)                           | O(1)                                          |
+| 稳定 Stable          | ✅                                                      | ❌                                                       | ✅                                            |
+| 擅长 Good at         | 链表、稳定、外部排序 Lists, stability, external sorting | 数组上平均通常最快 usually fastest on average for arrays | 小数组、几乎有序 small or nearly sorted input |
 
 ## 6. ⚠️ 常见坑 Common Pitfalls
 
@@ -162,7 +177,28 @@ static void mergeSortBottomUp(int[] a) {
 - **链表找中点 Splitting a linked list:** 循环条件写 `fast != null && fast.next != null` 时，要让 `fast` 从 `head.next` 出发，两个节点才能切成一加一，否则会无限递归；切完记得 `slow.next = null`。
   With the loop condition `fast != null && fast.next != null`, start `fast` at `head.next` so a two-node list splits into 1 + 1 instead of recursing forever, and cut with `slow.next = null`.
 
-## 7. ❓ 复习题 Review Questions
+## 7. 🛠️ 课程原文的更正 Clarifications to the lesson text
+
+- **排序在合并里 Sorting is in the merge:** 原文说子数组是“通过合并递归排好的”，其实拆分本身不做任何比较，所有比较和移动都在 `merge()` 里。
+  The lesson says the subarrays are "recursively sorted by merging"; splitting itself does no work, and every comparison and move happens in `merge()`.
+- **不像斐波那契 Not like Fibonacci:** 都是两分支递归，但朴素斐波那契的子问题会重叠，是指数级；归并的两半互不重叠，所以是 O(n log n)。
+  Both are two-branch recursion, but naive Fibonacci's subproblems overlap and blow up exponentially; merge sort's halves are disjoint, so it stays O(n log n).
+- **变量名对不上 Names don't match:** 文字里写的是 `s`、`m`、`e`，代码里是 `l`、`m`、`r`，含义相同（起点、中点、终点，闭区间）。
+  The text says `s`, `m`, `e` while the code uses `l`, `m`, `r`; same meaning (start, middle, end, inclusive).
+- **中点 Midpoint:** 课程的 `(l + r) / 2` 在下标极大时会溢出，写 `l + (r - l) / 2`。
+  The lesson's `(l + r) / 2` can overflow on huge indexes; write `l + (r - l) / 2`.
+- **不用返回数组 No need to return:** 函数直接修改 `arr`，`return arr` 返回的还是同一个数组，写成 `void` 更清楚。
+  The function modifies `arr` directly, so `return arr` hands back the same array; `void` is clearer.
+- **每次合并都新建数组 New arrays per merge:** 课程的 `merge()` 每次都新建 `L[]` 和 `R[]`。同一时刻最多只有一组临时数组活着，所以峰值空间是 O(n)（加上 O(log n) 的栈），这就是原文“相加而不是相乘”的意思；但整个过程一共分配了 O(n log n) 的内存，所以模板只分配一次 `tmp`。
+  The lesson's `merge()` creates new `L[]` and `R[]` on every call. Only one pair is live at a time, so peak space is O(n) (plus an O(log n) stack), which is what the lesson means by "sum, not multiply"; but O(n log n) memory gets allocated over the whole run, which is why the template allocates `tmp` once.
+- **对数的底 Log base:** 原文说“log 2 = 1”，只有以 2 为底才成立，即 log₂ 2 = 1。大 O 里底数无所谓，只差一个常数。
+  The lesson's "log 2 = 1" only holds in base 2 (log₂ 2 = 1). In Big-O the base doesn't matter; it's only a constant factor.
+- **插入排序何时更好 When insertion sort wins:** 不只是几乎有序的时候。小数组（几十个元素）上插入排序常数更小，所以 TimSort 等实现会先用插入排序排短段；几乎有序时它是 O(n)，因为几乎不用移动元素。
+  Not only on nearly sorted input. On small arrays (a few dozen elements) its constants are smaller, so TimSort and similar sorts use insertion sort for short runs; on nearly sorted input it's O(n) because it barely shifts anything.
+- **标准库 Standard libraries:** 标准库很少用纯归并：Java（对象）和 Python 用 TimSort，C++ 的 `std::stable_sort` 通常是归并，`std::sort` 是内省排序。
+  Standard libraries rarely use plain merge sort: Java (objects) and Python use TimSort, C++'s `std::stable_sort` is usually a merge sort, and `std::sort` is introsort.
+
+## 8. ❓ 复习题 Review Questions
 
 **Q1.** 为什么基本版归并排序在任何输入上都是 O(n log n)？ Why is basic merge sort O(n log n) on every input?
 
@@ -194,19 +230,26 @@ static void mergeSortBottomUp(int[] a) {
 > 合并链表只是改 `next` 指针，不需要临时数组。自顶向下剩下 O(log n) 的递归栈，自底向上可以做到 O(1)。
 > Merging lists just relinks `next` pointers, with no buffer. Top-down leaves an O(log n) recursion stack, and bottom-up gets it to O(1).
 
-## 8. 🧩 经典题 Practice Problems
+**Q6.** 课程的 `merge()` 每次都新建两个数组，空间为什么还是 O(n)？ Why is space still O(n) when the lesson's `merge()` allocates two arrays on every call?
 
-| 题目 Problem | 练的是什么 What it practices |
-| --- | --- |
-| ✅ [[Merge Two Sorted Lists\|21. 合并两个有序链表 Merge Two Sorted Lists]] | 合并这一步 the merge step |
-| 88. Merge Sorted Array | 数组合并，从后往前填 array merge, fill from the back |
-| 912. Sort an Array | 手写完整的归并排序 write the full merge sort |
-| 148. Sort List | 链表归并：快慢指针拆、21 合并 list merge sort: split with fast/slow pointers, merge with 21 |
-| 23. Merge k Sorted Lists | 分治两两归并或小顶堆，O(N log k) Divide-and-conquer pairwise merging or a min-heap, O(N log k) |
-| 315. Count of Smaller Numbers After Self | 合并时统计右边更小的 count smaller-to-the-right during the merge |
-| 493. Reverse Pairs | 合并前用双指针数对 count pairs with two pointers before merging |
+> [!success]- 答案 Answer
+> 合并是一个接一个执行的，每次合并返回后它的临时数组就可以回收，所以任一时刻最多有 n 个元素的临时空间，再加上 O(log n) 的递归栈，合起来是 O(n)。
+> Merges run one at a time and each merge's temp arrays can be collected once it returns, so at most n elements of buffer exist at any moment; add the O(log n) recursion stack and the total is O(n).
 
-## 9. 🔗 相关 Related
+## 9. 🧩 经典题 Practice Problems
+
+| 题目 Problem                                                               | 练的是什么 What it practices                                                                   |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| ✅ [[Merge Two Sorted Lists\|21. 合并两个有序链表 Merge Two Sorted Lists]] | 合并这一步 the merge step                                                                      |
+| ✅ [[Merge Sorted Array\|88. 合并两个有序数组 Merge Sorted Array]]         | 数组合并，从后往前填 array merge, fill from the back                                           |
+| ✅ [[Merge Sort\|归并排序题 Merge Sort (NeetCode)]]                        | 完整归并排序，键值对上要稳定 full merge sort, stable on key-value pairs                        |
+| 912. Sort an Array                                                         | 手写完整的归并排序 write the full merge sort                                                   |
+| 148. Sort List                                                             | 链表归并：快慢指针拆、21 合并 list merge sort: split with fast/slow pointers, merge with 21    |
+| 23. Merge k Sorted Lists                                                   | 分治两两归并或小顶堆，O(N log k) Divide-and-conquer pairwise merging or a min-heap, O(N log k) |
+| 315. Count of Smaller Numbers After Self                                   | 合并时统计右边更小的 count smaller-to-the-right during the merge                               |
+| 493. Reverse Pairs                                                         | 合并前用双指针数对 count pairs with two pointers before merging                                |
+
+## 10. 🔗 相关 Related
 
 - [[📌 算法总览]]
 - 分治靠递归 Divide and conquer via: [[递归 Recursion|递归 Recursion]]（相信子调用排好了一半 trust each call to sort its half）

@@ -29,7 +29,7 @@ publish: true
 | 🐇🐢 同向 / 快慢 Same direction (fast/slow) | 都从左边出发，快指针每步都走，慢指针满足条件才走 both start left; fast always moves, slow only when a condition holds | 原地删除、去重、移动元素 in-place remove, dedupe, move |
 | 👉👈 相向 Opposite direction | 一个从左、一个从右，往中间走直到相遇 one from each end, moving inward until they meet | 反转、回文、有序数组两数之和 reverse, palindrome, pair sum on sorted input |
 | 🪟 滑动窗口 Sliding window | 同向，围出区间 `[left, right]`，右边扩、左边缩 same direction, bounding `[left, right]`: grow on the right, shrink on the left | 子数组 / 子串问题，以后单独写笔记 subarray / substring problems; its own note later |
-| 🔀 两个输入各一个 One per input | 两条有序序列各放一个指针，取较小的并前进 one pointer per sorted sequence; take the smaller and advance it | 归并排序的合并步骤 the merge step of merge sort, O(n + m) → [[Merge Two Sorted Lists\|21]], 88 |
+| 🔀 两个输入各一个 One per input | 两条有序序列各放一个指针，取较小的并前进 one pointer per sorted sequence; take the smaller and advance it | 归并排序的合并步骤 the merge step of merge sort, O(n + m) → [[Merge Two Sorted Lists\|21]], [[Merge Sorted Array\|88]] |
 
 ## 2. 🧠 什么时候用 When to Use
 
@@ -172,7 +172,7 @@ return new int[] {-1, -1};
 | 11. Container With Most Water | 相向 opposite | Medium |
 | 15. 3Sum | 排序 + 相向 sort + opposite | Medium |
 | ✅ [[Merge Two Sorted Lists\|21. 合并两个有序链表 Merge Two Sorted Lists]] | 两个输入各一个 one per input | Easy |
-| 88. Merge Sorted Array | 两个输入，从后往前 one per input, from the back | Easy |
+| ✅ [[Merge Sorted Array\|88. 合并两个有序数组 Merge Sorted Array]] | 两个输入，从后往前 one per input, from the back | Easy |
 
 ## 9. 🔗 相关 Related
 
