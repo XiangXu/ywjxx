@@ -251,6 +251,7 @@ while (fast != null && fast.next != null) {
 | 19. Remove Nth Node From End of List | 前后指针相隔 n 步 two pointers n apart | Medium |
 | 92. Reverse Linked List II | 局部反转 partial reversal | Medium |
 | ✅ [[Design Browser History\|1472. 设计浏览器历史记录 Design Browser History]] | 双向链表加游标，覆盖 `next` 剪掉后半段 doubly linked list with a cursor; overwrite `next` to cut off the rest | Medium |
+| ✅ [[Merge k Sorted Lists\|23. 合并 K 个升序链表 Merge k Sorted Lists]] | 分治两两合并，剩余部分整段接上 pairwise divide-and-conquer merging; attach leftovers in one step | Hard |
 | 146. LRU Cache | 哈希表 + 双向链表 hash map + doubly linked list | Medium |
 
 ## 9. 🔗 相关 Related

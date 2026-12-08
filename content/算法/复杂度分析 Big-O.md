@@ -149,6 +149,9 @@ return -1;                            // 没找到 not found
 | [[Design Browser History\|1472]] | `visit` O(1)，`back` / `forward` O(min(steps, k)) `visit` O(1), `back` / `forward` O(min(steps, k)) | O(n) | 链表逐步走，数组加下标可直接算位置 a list walks step by step; an array with an index jumps directly |
 | [[Number of Students Unable to Eat Lunch\|1700]] | 模拟 O(n²) / 计数 O(n) Simulation O(n²) / counting O(n) | 模拟 O(n) / 计数 O(1) Simulation O(n) / counting O(1) | 顺序无关就不用模拟 skip the simulation when order doesn't matter |
 | [[Climbing Stairs\|70]] | 朴素 O(2ⁿ) / 记忆化 O(n) Plain O(2ⁿ) / memoized O(n) | 记忆化 O(n) / 两个变量 O(1) Memoized O(n) / two variables O(1) | 用 O(n) 的数组把时间从指数级降到线性 an O(n) array takes the time from exponential to linear |
+| [[LeetCode 题库/Merge Sort\|归并排序题 Merge Sort (NeetCode)]] | O(n log n) | O(n) | log n 层，每层 O(n) log n levels, O(n) each |
+| [[Merge Sorted Array\|88]] | O(m + n) | O(1) | 从后往前写，用上末尾空位 write from the back into the free tail |
+| [[Merge k Sorted Lists\|23]] | O(N log k) | O(log k) | 两两合并 log k 层；逐条合并是 O(kN) Pairwise merging has log k levels; one by one is O(kN) |
 
 ## 6. ⚠️ 常见坑 Common Pitfalls
 

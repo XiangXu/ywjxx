@@ -173,6 +173,7 @@ return new int[] {-1, -1};
 | 15. 3Sum | 排序 + 相向 sort + opposite | Medium |
 | ✅ [[Merge Two Sorted Lists\|21. 合并两个有序链表 Merge Two Sorted Lists]] | 两个输入各一个 one per input | Easy |
 | ✅ [[Merge Sorted Array\|88. 合并两个有序数组 Merge Sorted Array]] | 两个输入，从后往前 one per input, from the back | Easy |
+| ✅ [[Merge k Sorted Lists\|23. 合并 K 个升序链表 Merge k Sorted Lists]] | 两两合并时各一个指针 one per list in each pairwise merge | Hard |
 
 ## 9. 🔗 相关 Related
 

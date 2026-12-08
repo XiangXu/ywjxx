@@ -194,7 +194,7 @@ class Solution {
 
 | 题目 Problem | 和本题的关系 Connection |
 | --- | --- |
-| 23. Merge k Sorted Lists | k 条链表：用最小堆每次取最小的，或两两合并（分治），都要用到本题 k lists: a min-heap picking the smallest, or pairwise merging (divide and conquer), both built on this problem (Hard) |
+| [[Merge k Sorted Lists\|23. 合并 K 个升序链表 Merge k Sorted Lists]] | k 条链表：用最小堆每次取最小的，或两两合并（分治），都要用到本题 k lists: a min-heap picking the smallest, or pairwise merging (divide and conquer), both built on this problem (Hard) |
 | 148. Sort List | 链表归并排序：快慢指针找中点拆开，递归排序两半，再用本题合并 merge sort on a list: split at the middle with fast/slow pointers, sort each half, merge with this |
 | [[Merge Sorted Array\|88. 合并两个有序数组 Merge Sorted Array]] | 数组版合并：从后往前填，避免覆盖还没用到的元素 the array version: fill from the back so you don't overwrite unread elements |
 | 2. Add Two Numbers | 同样是两条链表同步走 + 哑节点拼新链表 also walks two lists in step with a dummy head |

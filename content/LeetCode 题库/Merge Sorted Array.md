@@ -138,7 +138,7 @@ class Solution {
 | [[Merge Two Sorted Lists\|21. 合并两个有序链表 Merge Two Sorted Lists]] | 链表版的合并，改指针就行 the linked-list version, relinking nodes |
 | [[LeetCode 题库/Merge Sort\|归并排序题 Merge Sort (NeetCode)]] | 完整的归并排序，合并用的是额外空间 full merge sort, merging through extra space |
 | 977. Squares of a Sorted Array | 同样从后往前填最大值 also fills the largest value from the back |
-| 23. Merge k Sorted Lists | 多路合并 k-way merge (Hard) |
+| [[Merge k Sorted Lists\|23. 合并 K 个升序链表 Merge k Sorted Lists]] | 多路合并 k-way merge (Hard) |
 
 ## 7. ❓ 复习题 Review Questions
 
@@ -165,6 +165,7 @@ class Solution {
 - [[📌 LeetCode 总览]]
 - 🧠 概念 Concepts: [[双指针 Two Pointers|双指针 Two Pointers]]（两个输入各一个指针，从后往前 one pointer per input, from the back） · [[归并排序 Merge Sort|归并排序 Merge Sort]]（本题就是合并那一步 this is its merge step） · [[数组 Array|数组 Array]]（原地写入，利用末尾空位 in-place writes into the free tail） · [[复杂度分析 Big-O|复杂度分析 Big-O]]（用已有序省掉排序：O(m + n) 而不是 O((m + n) log(m + n)) Sorted input saves the sort: O(m + n) instead of O((m + n) log(m + n))）
 - 上一题 Previous: [[LeetCode 题库/Merge Sort|归并排序题 Merge Sort (NeetCode)]]（完整的归并排序 full merge sort）
+- 下一题 Next: [[Merge k Sorted Lists|23. 合并 K 个升序链表 Merge k Sorted Lists]]（k 路合并，像归并排序一样两两合并 a k-way merge, pairing lists like merge sort）
 
 ## 9. 🔁 复习记录 Review Log
 

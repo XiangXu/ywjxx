@@ -242,10 +242,10 @@ static void mergeSortBottomUp(int[] a) {
 | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | ✅ [[Merge Two Sorted Lists\|21. 合并两个有序链表 Merge Two Sorted Lists]] | 合并这一步 the merge step                                                                      |
 | ✅ [[Merge Sorted Array\|88. 合并两个有序数组 Merge Sorted Array]]         | 数组合并，从后往前填 array merge, fill from the back                                           |
-| ✅ [[LeetCode 题库/Merge Sort\|归并排序题 Merge Sort (NeetCode)]]                        | 完整归并排序，键值对上要稳定 full merge sort, stable on key-value pairs                        |
+| ✅ [[LeetCode 题库/Merge Sort\|归并排序题 Merge Sort (NeetCode)]]          | 完整归并排序，键值对上要稳定 full merge sort, stable on key-value pairs                        |
 | 912. Sort an Array                                                         | 手写完整的归并排序 write the full merge sort                                                   |
 | 148. Sort List                                                             | 链表归并：快慢指针拆、21 合并 list merge sort: split with fast/slow pointers, merge with 21    |
-| 23. Merge k Sorted Lists                                                   | 分治两两归并或小顶堆，O(N log k) Divide-and-conquer pairwise merging or a min-heap, O(N log k) |
+| ✅ [[Merge k Sorted Lists\|23. 合并 K 个升序链表 Merge k Sorted Lists]]    | 分治两两归并或小顶堆，O(N log k) Divide-and-conquer pairwise merging or a min-heap, O(N log k) |
 | 315. Count of Smaller Numbers After Self                                   | 合并时统计右边更小的 count smaller-to-the-right during the merge                               |
 | 493. Reverse Pairs                                                         | 合并前用双指针数对 count pairs with two pointers before merging                                |
 

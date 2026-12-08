@@ -31,6 +31,7 @@ created: 2026-10-15
   - 🟡 [[Merge Two Sorted Lists|21. 合并两个有序链表 Merge Two Sorted Lists]]: 递归选较小的头、`next` 交给子调用、返回自己；迭代用哑节点加尾指针拉拉链 Recursively, pick the smaller head, let the child build its `next`, and return yourself; iteratively, zip with a dummy head and a tail pointer · Easy
   - 🟡 [[Design Linked List|707. 设计链表 Design Linked List]]: 双向链表加双哨兵，详见下方设计题 A doubly linked list with two sentinels; see Design below · Medium
   - 🟡 [[Design Browser History|1472. 设计浏览器历史记录 Design Browser History]]: 双向链表加游标，详见下方设计题 A doubly linked list with a cursor; see Design below · Medium
+  - 🟡 [[Merge k Sorted Lists|23. 合并 K 个升序链表 Merge k Sorted Lists]]: 像归并排序一样对半分治，两两用第 21 题合并，O(N log k) Divide and conquer like merge sort, merging pairs with problem 21, O(N log k) · Hard
 - 🪟 滑动窗口 Sliding Window:
 - 🔍 二分查找 Binary Search:
 - 🌳 树 Trees / DFS / BFS:
