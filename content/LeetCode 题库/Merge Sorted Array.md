@@ -47,9 +47,9 @@ last-reviewed: 2026-12-08
 
 ## 3. 🐢 暴力解 Brute Force
 
-- **拷贝后排序 Copy then sort:** 把 `nums2` 拷到 `nums1` 末尾再 `Arrays.sort(nums1)`。
+- **拷贝后排序 Copy then sort:** 把 `nums2` 拷到 `nums1` 末尾再 `Arrays.sort(nums1)`，时间 O((m + n) log(m + n))，没用上两边已有序。
   Copy `nums2` into the tail of `nums1`, then `Arrays.sort(nums1)`. ⏱️ O((m + n) log(m + n)), ignores that both inputs are already sorted.
-- **从前往后 Front to back:** 先把 `nums1` 的前 `m` 个复制出来，再正常合并。
+- **从前往后 Front to back:** 先把 `nums1` 的前 `m` 个复制出来，再正常合并，时间 O(m + n)，但要 O(m) 额外空间。
   Copy the first `m` elements of `nums1` aside, then merge normally. ⏱️ O(m + n) but 🗄️ O(m) extra.
 
 ## 4. 🚀 最优解 Optimal Solution
@@ -125,8 +125,8 @@ class Solution {
 ## 5. ⚠️ 易错点 Edge Cases & Pitfalls
 
 - [x] 先判断 `i >= 0` Check `i >= 0` first: 靠 `&&` 短路避免 `nums1[-1]` 越界 → `&&` short-circuits so `nums1[-1]` is never read
-- [x] 空的 nums1 Empty nums1 (`m = 0`): `i = -1`，一直走 `else`，把 `nums2` 整个拷进去 → `i = -1`, so every round takes the `else` and copies all of `nums2`
-- [x] 空的 nums2 Empty nums2 (`n = 0`): 循环一次都不执行，`nums1` 不变 → the loop never runs and `nums1` stays as is
+- [x] `nums1` 为空 `nums1` is empty (`m = 0`): `i = -1`，一直走 `else`，把 `nums2` 整个拷进去 → `i = -1`, so every round takes the `else` and copies all of `nums2`
+- [x] `nums2` 为空 `nums2` is empty (`n = 0`): 循环一次都不执行，`nums1` 不变 → the loop never runs and `nums1` stays as is
 - [x] 不用收尾 No cleanup loop: `nums2` 放完时 `nums1` 剩下的本来就在原位 → when `nums2` is done, the rest of `nums1` is already in place
 - [x] 下标写错 Index typo: 取 `nums1[i]` 时容易误写成 `nums2[i]` → it's easy to write `nums2[i]` when you mean `nums1[i]`
 - [x] 相等时的稳定性 Ties and stability: 从后往前时 `>=` 会把 `nums1` 的相等元素放在后面。对 `int` 没区别；如果要稳定（`nums1` 的在前），从后往前时要用 `>`，让 `nums2` 先放 → from the back, `>=` puts `nums1`'s equal value later. It doesn't matter for `int`s; for a stable merge (`nums1`'s first), use `>` so `nums2`'s value is placed first
@@ -136,7 +136,7 @@ class Solution {
 | 题目 Problem | 和本题的关系 Connection |
 | --- | --- |
 | [[Merge Two Sorted Lists\|21. 合并两个有序链表 Merge Two Sorted Lists]] | 链表版的合并，改指针就行 the linked-list version, relinking nodes |
-| [[Merge Sort\|归并排序题 Merge Sort (NeetCode)]] | 完整的归并排序，合并用的是额外空间 full merge sort, merging through extra space |
+| [[LeetCode 题库/Merge Sort\|归并排序题 Merge Sort (NeetCode)]] | 完整的归并排序，合并用的是额外空间 full merge sort, merging through extra space |
 | 977. Squares of a Sorted Array | 同样从后往前填最大值 also fills the largest value from the back |
 | 23. Merge k Sorted Lists | 多路合并 k-way merge (Hard) |
 
@@ -164,7 +164,7 @@ class Solution {
 
 - [[📌 LeetCode 总览]]
 - 🧠 概念 Concepts: [[双指针 Two Pointers|双指针 Two Pointers]]（两个输入各一个指针，从后往前 one pointer per input, from the back） · [[归并排序 Merge Sort|归并排序 Merge Sort]]（本题就是合并那一步 this is its merge step） · [[数组 Array|数组 Array]]（原地写入，利用末尾空位 in-place writes into the free tail） · [[复杂度分析 Big-O|复杂度分析 Big-O]]（用已有序省掉排序：O(m + n) 而不是 O((m + n) log(m + n)) Sorted input saves the sort: O(m + n) instead of O((m + n) log(m + n))）
-- 上一题 Previous: [[Merge Sort|归并排序题 Merge Sort (NeetCode)]]（完整的归并排序 full merge sort）
+- 上一题 Previous: [[LeetCode 题库/Merge Sort|归并排序题 Merge Sort (NeetCode)]]（完整的归并排序 full merge sort）
 
 ## 9. 🔁 复习记录 Review Log
 

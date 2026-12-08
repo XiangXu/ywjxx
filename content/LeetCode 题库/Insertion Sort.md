@@ -101,7 +101,7 @@ public class Solution {
 
 | 题目 Problem | 和本题的关系 Connection |
 | --- | --- |
-| [[Merge Sort\|归并排序题 Merge Sort (NeetCode)]] | 同样稳定，O(n log n)，用额外空间 Also stable, O(n log n), uses extra space |
+| [[LeetCode 题库/Merge Sort\|归并排序题 Merge Sort (NeetCode)]] | 同样稳定，O(n log n)，用额外空间 Also stable, O(n log n), uses extra space |
 | Quick Sort | 平均 O(n log n)，但不稳定 Average O(n log n), but not stable |
 | 147. Insertion Sort List | 在链表上做插入排序 Insertion sort on a linked list |
 
@@ -124,7 +124,7 @@ public class Solution {
 - [[📌 LeetCode 总览]]
 - 🧠 概念 Concepts: [[插入排序 Insertion Sort|插入排序 Insertion Sort]]（有序区加向左冒泡 a sorted zone plus leftward bubbling） · [[数组 Array|数组 Array]]（原地交换 in-place swaps） · [[复杂度分析 Big-O|复杂度分析 Big-O]]（最好 O(n)、最坏 O(n²) Best O(n), worst O(n²)）
 - 上一题 Previous: [[Climbing Stairs|70. 爬楼梯 Climbing Stairs]]
-- 下一题 Next: [[Merge Sort|归并排序题 Merge Sort (NeetCode)]]（同样的键值对，换成 O(n log n) 的稳定排序 the same pairs, with an O(n log n) stable sort）
+- 下一题 Next: [[LeetCode 题库/Merge Sort|归并排序题 Merge Sort (NeetCode)]]（同样的键值对，换成 O(n log n) 的稳定排序 the same pairs, with an O(n log n) stable sort）
 
 ## 9. 🔁 复习记录 Review Log
 

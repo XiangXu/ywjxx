@@ -167,7 +167,7 @@ void delete(int[] a, int size, int k) {
 | ✅ [[Insertion Sort\|插入排序题 Insertion Sort (NeetCode)]] | 原地交换元素，稳定排序 in-place swaps, stable sort |
 | ✅ [[Number of Students Unable to Eat Lunch\|1700. 无法吃午餐的学生数量 Number of Students Unable to Eat Lunch]] | 用 `int[2]` 当计数器，下标就是值 an `int[2]` as counters, indexed by value |
 | ✅ [[Climbing Stairs\|70. 爬楼梯 Climbing Stairs]] | 用 `int[n + 1]` 当缓存，下标就是级数 an `int[n + 1]` as a cache, indexed by stair |
-| ✅ [[Merge Sort\|归并排序题 Merge Sort (NeetCode)]] | 按下标读写，复制两半再合并回去 index reads and writes; copy both halves, then merge back |
+| ✅ [[LeetCode 题库/Merge Sort\|归并排序题 Merge Sort (NeetCode)]] | 按下标读写，复制两半再合并回去 index reads and writes; copy both halves, then merge back |
 | ✅ [[Merge Sorted Array\|88. 合并两个有序数组 Merge Sorted Array]] | 从后往前写，利用末尾的空位原地合并 write from the back, using the free tail to merge in place |
 
 ## 9. 🔗 相关 Related

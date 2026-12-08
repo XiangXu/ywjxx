@@ -193,10 +193,10 @@ static void mergeSortBottomUp(int[] a) {
   The lesson's `merge()` creates new `L[]` and `R[]` on every call. Only one pair is live at a time, so peak space is O(n) (plus an O(log n) stack), which is what the lesson means by "sum, not multiply"; but O(n log n) memory gets allocated over the whole run, which is why the template allocates `tmp` once.
 - **对数的底 Log base:** 原文说“log 2 = 1”，只有以 2 为底才成立，即 log₂ 2 = 1。大 O 里底数无所谓，只差一个常数。
   The lesson's "log 2 = 1" only holds in base 2 (log₂ 2 = 1). In Big-O the base doesn't matter; it's only a constant factor.
-- **插入排序何时更好 When insertion sort wins:** 不只是几乎有序的时候。小数组（几十个元素）上插入排序常数更小，所以 TimSort 等实现会先用插入排序排短段；几乎有序时它是 O(n)，因为几乎不用移动元素。
-  Not only on nearly sorted input. On small arrays (a few dozen elements) its constants are smaller, so TimSort and similar sorts use insertion sort for short runs; on nearly sorted input it's O(n) because it barely shifts anything.
-- **标准库 Standard libraries:** 标准库很少用纯归并：Java（对象）和 Python 用 TimSort，C++ 的 `std::stable_sort` 通常是归并，`std::sort` 是内省排序。
-  Standard libraries rarely use plain merge sort: Java (objects) and Python use TimSort, C++'s `std::stable_sort` is usually a merge sort, and `std::sort` is introsort.
+- **插入排序何时更好 When insertion sort wins:** 不只是几乎有序的时候。小数组（几十个元素）上插入排序常数更小，所以 TimSort 等实现会先用插入排序排短段；几乎有序时接近 O(n)（准确说是 O(n + 逆序对数)），因为几乎不用移动元素。
+  Not only on nearly sorted input. On small arrays (a few dozen elements) its constants are smaller, so TimSort and similar sorts use insertion sort for short runs; on nearly sorted input it's close to O(n) (precisely O(n + inversions)) because it barely shifts anything.
+- **标准库 Standard libraries:** 标准库很少用纯归并：Java（对象）和 Python 用 TimSort，C++ 的 `std::stable_sort` 通常是归并，`std::sort` 通常是内省排序。
+  Standard libraries rarely use plain merge sort: Java (objects) and Python use TimSort, C++'s `std::stable_sort` is usually a merge sort, and `std::sort` is usually introsort.
 
 ## 8. ❓ 复习题 Review Questions
 
@@ -242,7 +242,7 @@ static void mergeSortBottomUp(int[] a) {
 | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | ✅ [[Merge Two Sorted Lists\|21. 合并两个有序链表 Merge Two Sorted Lists]] | 合并这一步 the merge step                                                                      |
 | ✅ [[Merge Sorted Array\|88. 合并两个有序数组 Merge Sorted Array]]         | 数组合并，从后往前填 array merge, fill from the back                                           |
-| ✅ [[Merge Sort\|归并排序题 Merge Sort (NeetCode)]]                        | 完整归并排序，键值对上要稳定 full merge sort, stable on key-value pairs                        |
+| ✅ [[LeetCode 题库/Merge Sort\|归并排序题 Merge Sort (NeetCode)]]                        | 完整归并排序，键值对上要稳定 full merge sort, stable on key-value pairs                        |
 | 912. Sort an Array                                                         | 手写完整的归并排序 write the full merge sort                                                   |
 | 148. Sort List                                                             | 链表归并：快慢指针拆、21 合并 list merge sort: split with fast/slow pointers, merge with 21    |
 | 23. Merge k Sorted Lists                                                   | 分治两两归并或小顶堆，O(N log k) Divide-and-conquer pairwise merging or a min-heap, O(N log k) |
