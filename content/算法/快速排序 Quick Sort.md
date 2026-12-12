@@ -75,88 +75,113 @@ On average the pivot splits the array roughly in half: T(n) = 2T(n/2) + O(n), O(
   Even a 1:9 split every time gives O(log n) levels of O(n) work each, still O(n log n).
 
 > [!example] Lomuto 分区跟踪 Lomuto partition trace: `[6 2 4 1 3]`，基准取最后一个 pivot = last = 3
-> 课程的例子。`i` 是“小于基准”区域的下一个位置（课程代码里叫 `left`）；`j` 扫描，遇到比基准小的就和 `a[i]` 交换。
-> The lesson's example. `i` is the next slot of the "less than pivot" zone (`left` in the lesson's code); `j` scans and swaps anything smaller than the pivot into `a[i]`.
+> 课程的例子，变量名和下面的代码一致。`left` 是“小于基准”区域的下一个位置；`i` 扫描，遇到比基准小的就和 `arr[left]` 交换。
+> The lesson's example, with the same names as the code below. `left` is the next slot of the "less than pivot" zone; `i` scans and swaps anything smaller than the pivot into `arr[left]`.
 >
-> | `j`      | `a[j]` | 动作 Action                 | 数组 Array    | `i` |
-> | -------- | ------ | --------------------------- | ------------- | --- |
-> | 0        | 6      | 跳过 skip                   | `[6 2 4 1 3]` | 0   |
-> | 1        | 2      | 比 3 小，交换 swap(0, 1)    | `[2 6 4 1 3]` | 1   |
-> | 2        | 4      | 跳过 skip                   | `[2 6 4 1 3]` | 1   |
-> | 3        | 1      | 比 3 小，交换 swap(1, 3)    | `[2 1 4 6 3]` | 2   |
-> | 结束 end | —      | 基准归位 pivot → swap(2, 4) | `[2 1 3 6 4]` | 2   |
+> | `i`      | `arr[i]` | 动作 Action                 | 数组 Array    | `left` |
+> | -------- | -------- | --------------------------- | ------------- | ------ |
+> | 0        | 6        | 跳过 skip                   | `[6 2 4 1 3]` | 0      |
+> | 1        | 2        | 比 3 小，交换 swap(0, 1)    | `[2 6 4 1 3]` | 1      |
+> | 2        | 4        | 跳过 skip                   | `[2 6 4 1 3]` | 1      |
+> | 3        | 1        | 比 3 小，交换 swap(1, 3)    | `[2 1 4 6 3]` | 2      |
+> | 结束 end | —        | 基准归位 pivot → swap(2, 4) | `[2 1 3 6 4]` | 2      |
 >
-> 返回 2：`a[2] = 3` 已在最终位置，左边 `[2 1]` 都更小，右边 `[6 4]` 都更大，两边本身还没排好。整个过程只在原数组里移动下标，不分配新数组。
-> Returns 2: `a[2] = 3` is final, `[2 1]` on the left is smaller and `[6 4]` on the right is larger, though neither side is sorted yet. The whole thing moves indexes within the original array and never allocates a new one.
+> 结果 `left = 2`：`arr[2] = 3` 已在最终位置，左边 `[2 1]` 都更小，右边 `[6 4]` 都更大，两边本身还没排好。整个过程只在原数组里移动下标，不分配新数组。
+> Result `left = 2`: `arr[2] = 3` is final, `[2 1]` on the left is smaller and `[6 4]` on the right is larger, though neither side is sorted yet. The whole thing moves indexes within the original array and never allocates a new one.
 
 ## 4. 💻 模板代码 Code Template
 
-**Lomuto 分区 + 随机基准 Lomuto partition with a random pivot**（最好写、面试最常用 easiest to get right）
+**课程写法 The lesson's version:** Lomuto 分区，取最后一个当基准，闭区间 `[s, e]`。
+Lomuto partition with the last element as the pivot, inclusive `[s, e]`.
 
 ```java
-import java.util.concurrent.ThreadLocalRandom;
-
-static void quickSort(int[] a) {
-    sort(a, 0, a.length - 1);
-}
-
-static void sort(int[] a, int lo, int hi) {      // 闭区间 inclusive [lo, hi]
-    if (lo >= hi) return;                         // 0 或 1 个元素 0 or 1 element
-    int p = partition(a, lo, hi);                 // a[p] 已到最终位置 a[p] is final
-    sort(a, lo, p - 1);                           // 不含 p excludes p
-    sort(a, p + 1, hi);
-}
-
-static int partition(int[] a, int lo, int hi) {
-    int r = ThreadLocalRandom.current().nextInt(lo, hi + 1);   // 随机基准 random pivot
-    swap(a, r, hi);                               // 放到末尾 move it to the end
-    int pivot = a[hi];
-    int i = lo;                                   // a[lo..i-1] < pivot
-    for (int j = lo; j < hi; j++) {
-        if (a[j] < pivot) swap(a, i++, j);
+public static int[] quickSort(int[] arr, int s, int e) {
+    if (e - s + 1 <= 1) {                 // 0 或 1 个元素 0 or 1 element
+        return arr;
     }
-    swap(a, i, hi);                               // 基准归位 pivot into place
-    return i;
+
+    int pivot = arr[e];                   // 取最后一个当基准 last element as the pivot
+    int left = s;                         // 下一个放“小于基准”的位置 next slot for "< pivot"
+
+    // 分区：比基准小的放左边 Partition: elements smaller than pivot on left side
+    for (int i = s; i < e; i++) {
+        if (arr[i] < pivot) {
+            int tmp = arr[left];
+            arr[left] = arr[i];
+            arr[i] = tmp;
+            left++;
+        }
+    }
+
+    // 基准归位到两段中间 Move pivot in-between left & right sides
+    arr[e] = arr[left];
+    arr[left] = pivot;
+
+    quickSort(arr, s, left - 1);          // 排左边，不含基准 sort the left side, pivot excluded
+    quickSort(arr, left + 1, e);          // 排右边 sort the right side
+
+    return arr;
 }
 
-static void swap(int[] a, int i, int j) {
-    int t = a[i]; a[i] = a[j]; a[j] = t;
-}
+// 调用 Call: quickSort(nums, 0, nums.length - 1);
 ```
 
-**三路分区 Three-way partition**（大量重复值时用 for many duplicates；也就是 75 荷兰国旗 this is 75 Dutch flag）
+> [!tip] 随机基准只要多两行 A random pivot is two more lines
+> 固定取最后一个，遇到有序数组会退化成 O(n²)（912 会超时）。在取基准之前，先把随机一个元素换到末尾：
+> A fixed last pivot degrades to O(n²) on sorted input (912 times out). Before reading the pivot, swap a random element to the end:
+>
+> ```java
+> int r = s + (int) (Math.random() * (e - s + 1));   // [s, e] 里随机 random index in [s, e]
+> int t = arr[r]; arr[r] = arr[e]; arr[e] = t;       // 换到末尾 move it to the end
+> int pivot = arr[e];
+> ```
 
-```java
-static void sort3(int[] a, int lo, int hi) {
-    if (lo >= hi) return;
-    int pivot = a[ThreadLocalRandom.current().nextInt(lo, hi + 1)];
-    int lt = lo, i = lo, gt = hi;   // [lo, lt) < p · [lt, i) == p · (gt, hi] > p
-    while (i <= gt) {
-        if (a[i] < pivot)      swap(a, lt++, i++);
-        else if (a[i] > pivot) swap(a, i, gt--);  // i 不动：换过来的还没看 don't advance i: the swapped-in value is unseen
-        else                   i++;
-    }
-    sort3(a, lo, lt - 1);                         // 等于基准的整段不再递归 the "== pivot" block is done
-    sort3(a, gt + 1, hi);
-}
-```
-
-**快速选择 Quickselect**（第 k 小，下标从 0 开始；215 第 k 大就找下标 `n - k` k-th smallest, 0-indexed; for 215's k-th largest use index `n - k`）
-
-```java
-static int quickSelect(int[] a, int k) {
-    int lo = 0, hi = a.length - 1;
-    while (lo < hi) {
-        int p = partition(a, lo, hi);             // 复用上面的随机 Lomuto reuses the random Lomuto above
-        if (p == k) return a[p];
-        if (p < k) lo = p + 1;                    // 只走一边 go into one side only
-        else       hi = p - 1;
-    }
-    return a[lo];
-}
-```
-
-> [!note] 其他写法 Alternatives
+> [!note]- 进阶写法 Advanced variants: 三路分区、快速选择、Hoare 分区 three-way partition, quickselect, Hoare partition
+> **三路分区 Three-way partition**（大量重复值时用 for many duplicates；也就是 75 荷兰国旗 this is 75 Dutch flag）
+>
+> ```java
+> static void sort3(int[] a, int lo, int hi) {
+>     if (lo >= hi) return;
+>     int pivot = a[lo + (int) (Math.random() * (hi - lo + 1))];
+>     int lt = lo, i = lo, gt = hi;   // [lo, lt) < p · [lt, i) == p · (gt, hi] > p
+>     while (i <= gt) {
+>         if (a[i] < pivot)      swap(a, lt++, i++);
+>         else if (a[i] > pivot) swap(a, i, gt--);  // i 不动：换过来的还没看 don't advance i: the swapped-in value is unseen
+>         else                   i++;
+>     }
+>     sort3(a, lo, lt - 1);                         // 等于基准的整段不再递归 the "== pivot" block is done
+>     sort3(a, gt + 1, hi);
+> }
+>
+> static void swap(int[] a, int i, int j) { int t = a[i]; a[i] = a[j]; a[j] = t; }
+> ```
+>
+> **快速选择 Quickselect**（第 k 小，下标从 0 开始；215 第 k 大就找下标 `n - k` k-th smallest, 0-indexed; for 215's k-th largest use index `n - k`）
+>
+> ```java
+> static int quickSelect(int[] a, int k) {
+>     int lo = 0, hi = a.length - 1;
+>     while (lo < hi) {
+>         int p = partition(a, lo, hi);
+>         if (p == k) return a[p];
+>         if (p < k) lo = p + 1;                    // 只走一边 go into one side only
+>         else       hi = p - 1;
+>     }
+>     return a[lo];
+> }
+>
+> // 和课程代码一样的分区，加随机基准，返回基准位置 the lesson's partition plus a random pivot, returning the pivot's index
+> static int partition(int[] a, int lo, int hi) {
+>     swap(a, lo + (int) (Math.random() * (hi - lo + 1)), hi);
+>     int pivot = a[hi], left = lo;
+>     for (int i = lo; i < hi; i++) {
+>         if (a[i] < pivot) swap(a, left++, i);
+>     }
+>     swap(a, left, hi);
+>     return left;
+> }
+> ```
+>
 > **Hoare 分区 Hoare partition:** 两个指针从两端相向走，左边找 ≥ 基准的、右边找 ≤ 基准的，然后交换。交换次数大约是 Lomuto 的三分之一，重复值也能分得比较均匀；但基准**不一定**落在返回的位置，所以递归区间是 `[lo, j]` 和 `[j + 1, hi]`，不能跳过 `j`。
 > Two pointers walk inward from both ends, the left one stopping at values ≥ pivot and the right one at values ≤ pivot, then swap. It does about a third as many swaps as Lomuto and splits duplicates evenly, but the pivot is **not** necessarily at the returned index, so recurse on `[lo, j]` and `[j + 1, hi]` without skipping `j`.
 >
@@ -211,8 +236,8 @@ static int quickSelect(int[] a, int k) {
   Hoare's `j` isn't necessarily the pivot's index, so recursing on `[lo, p - 1]` drops elements; with `a[hi]` as the pivot, `[lo, j]` can equal the whole range and recurse forever.
 - **三路分区里多走一步 Advancing `i` too early:** 和 `gt` 交换后 `i` 不能 `++`，换过来的值还没检查过。
   After swapping with `gt`, don't increment `i`; the swapped-in value hasn't been checked.
-- **随机下标的范围 Random index range:** `nextInt(lo, hi + 1)` 的上界是开区间；写成 `nextInt(hi - lo)` 会漏掉 `hi`，还忘了加 `lo`。
-  `nextInt(lo, hi + 1)` has an exclusive upper bound; `nextInt(hi - lo)` misses `hi` and forgets to add `lo`.
+- **随机下标的范围 Random index range:** 区间 `[s, e]` 有 `e - s + 1` 个元素，要写 `s + (int) (Math.random() * (e - s + 1))`；漏了 `+ 1` 永远取不到 `e`，漏了 `s +` 会跑出区间。
+  `[s, e]` holds `e - s + 1` elements, so write `s + (int) (Math.random() * (e - s + 1))`; dropping the `+ 1` never picks `e`, and dropping `s +` leaves the range.
 - **快速选择的下标 Quickselect indexing:** 第 k 大是升序下标 `n - k`，不是 `k - 1`；k 从 1 开始。
   The k-th largest is ascending index `n - k`, not `k - 1`; k is 1-based.
 
@@ -232,8 +257,8 @@ static int quickSelect(int[] a, int k) {
   Running the lesson's code on `[7 3 7 4 5]`, the array mid-partition is `[3 4 7b 7a 5]` (the lesson's `[3,4,7,7,5]`), with the 7s reversed; but the final pivot swap moves `7b` to the end, giving `[3 4 5 7a 7b]`, so the order is restored. Quicksort is unstable, but it needs a different example, such as `[2a 2b 1]` → `[1 2b 2a]`.
 - **三数取中不是真中位数 Median-of-three isn't the median:** 原文的“取中位数”是首、中、尾三个数的中位数，只是近似；它能救有序输入，但不能保证对半分。
   The lesson's "pick the median" is the median of first, middle and last, an approximation; it fixes sorted input but doesn't guarantee an even split.
-- **课程代码 The lesson's code:** 和本文的模板一样是 Lomuto，只是固定取 `arr[e]` 当基准；`return arr` 返回的还是同一个数组，写成 `void` 更清楚。
-  Same Lomuto partition as the template, but with a fixed `arr[e]` pivot; `return arr` hands back the same array, so `void` is clearer.
+- **课程代码 The lesson's code:** 固定取 `arr[e]` 当基准，有序输入会退化，加上随机基准的两行就好；`return arr` 返回的还是同一个数组，写成 `void` 也可以。
+  It always uses `arr[e]` as the pivot, which degrades on sorted input; add the two random-pivot lines to fix it. `return arr` hands back the same array, so `void` works too.
 
 ## 8. ❓ 复习题 Review Questions
 
