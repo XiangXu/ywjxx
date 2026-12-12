@@ -135,4 +135,5 @@ static void insertionSortShift(int[] a) {
 - 数据结构 Data structures: [[数组 Array|数组 Array]]（原地排序的对象 the in-place target）
 - 复杂度 Complexity: [[复杂度分析 Big-O|复杂度分析 Big-O]]（最好、平均、最坏 best, average, worst）
 - 更快的稳定排序 A faster stable sort: [[归并排序 Merge Sort|归并排序 Merge Sort]]（O(n log n)，但要额外空间 but needs extra space）
+- 数组上平均最快 Fastest on average for arrays: [[快速排序 Quick Sort|快速排序 Quick Sort]]（实际实现里用插入排序收尾小段 real implementations finish short ranges with insertion sort）
 - 读写下标的相近思路 Related index thinking: [[双指针 Two Pointers|双指针 Two Pointers]]

@@ -254,6 +254,6 @@ static void mergeSortBottomUp(int[] a) {
 - [[📌 算法总览]]
 - 分治靠递归 Divide and conquer via: [[递归 Recursion|递归 Recursion]]（相信子调用排好了一半 trust each call to sort its half）
 - 合并步骤 The merge step: [[双指针 Two Pointers|双指针 Two Pointers]]（两个输入各一个指针 one pointer per input） · [[Merge Two Sorted Lists|21. 合并两个有序链表 Merge Two Sorted Lists]]
-- 对比 Compare with: [[插入排序 Insertion Sort|插入排序 Insertion Sort]]（平方级，小数组时反而更快 quadratic, yet faster on tiny arrays） · [[动态规划 Dynamic Programming|动态规划 Dynamic Programming]]（DP 的子问题会重叠，归并的不会 DP's subproblems overlap; merge sort's don't）
+- 对比 Compare with: [[快速排序 Quick Sort|快速排序 Quick Sort]]（原地、平均更快，但最坏 O(n²)、不稳定 in place and faster on average, but worst case O(n²) and unstable） · [[插入排序 Insertion Sort|插入排序 Insertion Sort]]（平方级，小数组时反而更快 quadratic, yet faster on tiny arrays） · [[动态规划 Dynamic Programming|动态规划 Dynamic Programming]]（DP 的子问题会重叠，归并的不会 DP's subproblems overlap; merge sort's don't）
 - 数据结构 Data structures: [[数组 Array|数组 Array]] · [[链表 Linked List|链表 Linked List]]
 - 复杂度 Complexity: [[复杂度分析 Big-O|复杂度分析 Big-O]]（典型的 O(n log n) 例子 the classic O(n log n) example）
