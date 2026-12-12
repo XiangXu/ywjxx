@@ -39,6 +39,16 @@ publish: true
 [1 2 3 4 5 6]
 ```
 
+**选基准 Picking a pivot:** 理想的基准是中位数，正好对半分；下面几种都是在近似它。
+The ideal pivot is the median, which splits evenly; the common choices all approximate it.
+
+| 方法 Method                    | 优点 Pros                                                                                          | 缺点 Cons                                                                   |
+| ------------------------------ | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 第一个 / 最后一个 First / last | 最好写，课程用最后一个 simplest; the lesson uses the last                                          | 有序或逆序输入退化成 O(n²) sorted or reverse-sorted input degrades to O(n²) |
+| 三数取中 Median-of-three       | 取首、中、尾的中位数，有序输入也能对半分 median of first, middle, last; splits sorted input evenly | 仍有特制的坏输入 crafted inputs can still hit O(n²)                         |
+| 随机 Random                    | 没有固定的坏输入，期望 O(n log n) no input is reliably bad; expected O(n log n)                    | 最坏仍是 O(n²)，只是概率极低 worst case is still O(n²), just very unlikely  |
+| 真中位数 True median           | 用中位数的中位数算法，最坏也是 O(n log n) median-of-medians guarantees O(n log n)                  | 常数太大，实际很少用 constants too large; rarely used in practice           |
+
 ## 2. 🧠 什么时候用 When to Use
 
 - 🔎 题目信号 Signals in the problem:
@@ -64,21 +74,20 @@ On average the pivot splits the array roughly in half: T(n) = 2T(n/2) + O(n), O(
 - **不必完美对半 No need for a perfect half:** 哪怕每次都按 1:9 分，递归树也只有 O(log n) 层，每层 O(n)，仍是 O(n log n)。
   Even a 1:9 split every time gives O(log n) levels of O(n) work each, still O(n log n).
 
-> [!example] Lomuto 分区跟踪 Lomuto partition trace: `[3 6 2 5 1 4]`，基准取最后一个 pivot = last = 4
-> `i` 是“小于基准”区域的下一个位置；`j` 扫描，遇到比基准小的就和 `a[i]` 交换。
-> `i` is the next slot of the "less than pivot" zone; `j` scans and swaps anything smaller than the pivot into `a[i]`.
+> [!example] Lomuto 分区跟踪 Lomuto partition trace: `[6 2 4 1 3]`，基准取最后一个 pivot = last = 3
+> 课程的例子。`i` 是“小于基准”区域的下一个位置（课程代码里叫 `left`）；`j` 扫描，遇到比基准小的就和 `a[i]` 交换。
+> The lesson's example. `i` is the next slot of the "less than pivot" zone (`left` in the lesson's code); `j` scans and swaps anything smaller than the pivot into `a[i]`.
 >
-> | `j`      | `a[j]` | 动作 Action                 | 数组 Array      | `i` |
-> | -------- | ------ | --------------------------- | --------------- | --- |
-> | 0        | 3      | 3 < 4，交换 swap(0, 0)      | `[3 6 2 5 1 4]` | 1   |
-> | 1        | 6      | 跳过 skip                   | `[3 6 2 5 1 4]` | 1   |
-> | 2        | 2      | 2 < 4，交换 swap(1, 2)      | `[3 2 6 5 1 4]` | 2   |
-> | 3        | 5      | 跳过 skip                   | `[3 2 6 5 1 4]` | 2   |
-> | 4        | 1      | 1 < 4，交换 swap(2, 4)      | `[3 2 1 5 6 4]` | 3   |
-> | 结束 end | —      | 基准归位 pivot → swap(3, 5) | `[3 2 1 4 6 5]` | 3   |
+> | `j`      | `a[j]` | 动作 Action                 | 数组 Array    | `i` |
+> | -------- | ------ | --------------------------- | ------------- | --- |
+> | 0        | 6      | 跳过 skip                   | `[6 2 4 1 3]` | 0   |
+> | 1        | 2      | 比 3 小，交换 swap(0, 1)    | `[2 6 4 1 3]` | 1   |
+> | 2        | 4      | 跳过 skip                   | `[2 6 4 1 3]` | 1   |
+> | 3        | 1      | 比 3 小，交换 swap(1, 3)    | `[2 1 4 6 3]` | 2   |
+> | 结束 end | —      | 基准归位 pivot → swap(2, 4) | `[2 1 3 6 4]` | 2   |
 >
-> 返回 3：`a[3] = 4` 已在最终位置，左边都更小，右边都更大。
-> Returns 3: `a[3] = 4` is final, everything left is smaller and everything right is larger.
+> 返回 2：`a[2] = 3` 已在最终位置，左边 `[2 1]` 都更小，右边 `[6 4]` 都更大，两边本身还没排好。整个过程只在原数组里移动下标，不分配新数组。
+> Returns 2: `a[2] = 3` is final, `[2 1]` on the left is smaller and `[6 4]` on the right is larger, though neither side is sorted yet. The whole thing moves indexes within the original array and never allocates a new one.
 
 ## 4. 💻 模板代码 Code Template
 
@@ -177,8 +186,8 @@ static int quickSelect(int[] a, int k) {
 
 - 🗄️ **空间 Space:** 原地分区 O(1)，递归栈平均 O(log n)、最坏 O(n)。只递归**较短**的一边、较长的一边用循环处理，最坏也能压到 O(log n)。
   In-place partition is O(1); the recursion stack is O(log n) on average and O(n) in the worst case. Recurse only into the **smaller** side and loop on the larger one to cap it at O(log n) even then.
-- ❌ **不稳定 Not stable:** 远距离交换会打乱相等元素的先后。
-  Long-distance swaps reorder equal elements.
+- ❌ **不稳定 Not stable:** 远距离交换会打乱相等元素的先后，例如 `[2a 2b 1]` 分区后变成 `[1 2b 2a]`（见 Q3、Q7）。
+  Long-distance swaps reorder equal elements; for example `[2a 2b 1]` partitions to `[1 2b 2a]` (see Q3, Q7).
 - ✅ **原地 In place:** 不需要归并那样的 O(n) 临时数组。
   No O(n) buffer like merge sort's.
 - ⚡ **快速选择 Quickselect:** 平均 O(n)（n + n/2 + n/4 + … ≈ 2n），最坏 O(n²)。
@@ -207,7 +216,26 @@ static int quickSelect(int[] a, int k) {
 - **快速选择的下标 Quickselect indexing:** 第 k 大是升序下标 `n - k`，不是 `k - 1`；k 从 1 开始。
   The k-th largest is ascending index `n - k`, not `k - 1`; k is 1-based.
 
-## 7. ❓ 复习题 Review Questions
+## 7. 🛠️ 课程原文的更正 Clarifications to the lesson text
+
+- **随机化不改变最坏情况 Randomizing doesn't fix the worst case:** 原文说随机快排“最坏是 O(n log n)”，不对。随机化让**期望**时间变成 O(n log n)，而且没有哪种输入能稳定触发最坏；但运气差时仍是 O(n²)。要保证最坏 O(n log n)，得用内省排序或真中位数基准。
+  The lesson says randomized quicksort is "O(n log n) in the worst case"; it isn't. Randomizing makes the **expected** time O(n log n) and means no input reliably triggers the worst case, but bad luck still gives O(n²). A guaranteed O(n log n) needs introsort or a true-median pivot.
+- **定义和代码不一致 Definition vs code:** 文字说“左边 ≤ 基准、右边 > 基准”，代码用的是 `arr[i] < pivot`，所以等于基准的值去了右边。两种都对，只要两边都比原区间小。
+  The text says "left ≤ pivot, right > pivot", but the code uses `arr[i] < pivot`, so values equal to the pivot go right. Either works, as long as both sides shrink.
+- **不止最好情况 Not only the best case:** 原文说递归树只有最好情况才是 O(log n) 层。其实平均情况、甚至每次都按 1:9 分，也是 O(log n) 层，所以平均是 O(n log n)。
+  The lesson says the recursion tree has O(log n) levels only in the best case. The average case, and even a 1:9 split every time, also gives O(log n) levels, so the average is O(n log n).
+- **出口不只是长度一 Base case is size 0 or 1:** 基准是最值时，一边是空区间（`e < s`）。代码的 `e - s + 1 <= 1` 正好两种都覆盖了。
+  When the pivot is a min or max, one side is empty (`e < s`). The code's `e - s + 1 <= 1` covers both cases.
+- **“不分配内存”不等于 O(1) 空间 No allocation isn't O(1) space:** 分区确实原地，但递归栈平均 O(log n)、最坏 O(n)。
+  Partitioning is in place, but the recursion stack is O(log n) on average and O(n) in the worst case.
+- **稳定性的例子不成立 The stability example doesn't hold:** 对 `[7 3 7 4 5]` 用课程代码，分区中途是 `[3 4 7b 7a 5]`（课程写的 `[3,4,7,7,5]`），两个 7 确实反了；但最后基准归位时 `7b` 被换到末尾，结果是 `[3 4 5 7a 7b]`，顺序又恢复了。快排确实不稳定，但要换个例子，比如 `[2a 2b 1]` → `[1 2b 2a]`。
+  Running the lesson's code on `[7 3 7 4 5]`, the array mid-partition is `[3 4 7b 7a 5]` (the lesson's `[3,4,7,7,5]`), with the 7s reversed; but the final pivot swap moves `7b` to the end, giving `[3 4 5 7a 7b]`, so the order is restored. Quicksort is unstable, but it needs a different example, such as `[2a 2b 1]` → `[1 2b 2a]`.
+- **三数取中不是真中位数 Median-of-three isn't the median:** 原文的“取中位数”是首、中、尾三个数的中位数，只是近似；它能救有序输入，但不能保证对半分。
+  The lesson's "pick the median" is the median of first, middle and last, an approximation; it fixes sorted input but doesn't guarantee an even split.
+- **课程代码 The lesson's code:** 和本文的模板一样是 Lomuto，只是固定取 `arr[e]` 当基准；`return arr` 返回的还是同一个数组，写成 `void` 更清楚。
+  Same Lomuto partition as the template, but with a fixed `arr[e]` pivot; `return arr` hands back the same array, so `void` is clearer.
+
+## 8. ❓ 复习题 Review Questions
 
 **Q1.** 快排什么时候退化成 O(n²)？怎么避免？ When does quicksort degrade to O(n²), and how do you avoid it?
 
@@ -245,7 +273,13 @@ static int quickSelect(int[] a, int k) {
 > Lomuto 单指针从左扫，基准最后放到返回的下标上，好写好记，但交换多、遇到重复值会退化。Hoare 双指针相向，交换少、重复值分得均匀，但基准不一定在返回的位置，递归区间要写成 `[lo, j]` 和 `[j + 1, hi]`。
 > Lomuto scans from the left with one pointer and puts the pivot at the returned index; it's easy to write but swaps more and degrades on duplicates. Hoare uses two inward pointers, swaps less and splits duplicates evenly, but the pivot isn't necessarily at the returned index, so the ranges must be `[lo, j]` and `[j + 1, hi]`.
 
-## 8. 🧩 经典题 Practice Problems
+**Q7.** 课程用 `[7 3 7 4 5]` 说明快排不稳定，对吗？ The lesson uses `[7 3 7 4 5]` to show instability; does it work?
+
+> [!success]- 答案 Answer
+> 不对。中途两个 7 反了，但基准归位那一步把后一个 7 换到最后，结果 `[3 4 5 7a 7b]` 反而保持了原顺序。要举反例，得让交换真的把一个元素跳过与它相等的元素，比如 `[2a 2b 1]` → `[1 2b 2a]`。
+> No. The 7s are reversed mid-partition, but the final pivot swap moves the later 7 to the end, so `[3 4 5 7a 7b]` keeps the original order. A real counterexample needs a swap that jumps one element past an equal one, such as `[2a 2b 1]` → `[1 2b 2a]`.
+
+## 9. 🧩 经典题 Practice Problems
 
 | 题目 Problem                         | 练的是什么 What it practices                                                         |
 | ------------------------------------ | ------------------------------------------------------------------------------------ |
@@ -256,7 +290,7 @@ static int quickSelect(int[] a, int k) {
 | 347. Top K Frequent Elements         | 对频率做快速选择（也可以用堆或桶）quickselect on counts (a heap or buckets work too) |
 | 905. Sort Array By Parity            | 只用一次分区：偶数在前 a single partition: evens first                               |
 
-## 9. 🔗 相关 Related
+## 10. 🔗 相关 Related
 
 - [[📌 算法总览]]
 - 分治靠递归 Divide and conquer via: [[递归 Recursion|递归 Recursion]]（分区后相信子调用排好两边 trust each call to sort its side after the partition）
