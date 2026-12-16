@@ -174,6 +174,8 @@ return new int[] {-1, -1};
 | ✅ [[Merge Two Sorted Lists\|21. 合并两个有序链表 Merge Two Sorted Lists]] | 两个输入各一个 one per input | Easy |
 | ✅ [[Merge Sorted Array\|88. 合并两个有序数组 Merge Sorted Array]] | 两个输入，从后往前 one per input, from the back | Easy |
 | ✅ [[Merge k Sorted Lists\|23. 合并 K 个升序链表 Merge k Sorted Lists]] | 两两合并时各一个指针 one per list in each pairwise merge | Hard |
+| ✅ [[LeetCode 题库/Quick Sort\|快速排序题 Quick Sort (NeetCode)]] | 同向：`i` 读、`left` 写（Lomuto 分区） same direction: `i` reads, `left` writes (Lomuto partition) | Medium |
+| ✅ [[Sort Colors\|75. 颜色分类 Sort Colors]] | 三指针：`lo`、`i`、`hi`（荷兰国旗，其他写法） three pointers: `lo`, `i`, `hi` (Dutch flag, the alternative) | Medium |
 
 ## 9. 🔗 相关 Related
 

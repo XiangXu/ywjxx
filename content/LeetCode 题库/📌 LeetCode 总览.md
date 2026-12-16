@@ -41,6 +41,8 @@ created: 2026-10-15
 - 🔢 排序 Sorting:
   - 🟡 [[Insertion Sort|插入排序题 Insertion Sort (NeetCode)]]: 左边有序，新元素向左冒泡，只在 key 严格更大时交换以保持稳定；每轮复制快照 Keep the left part sorted and bubble each new element left, swapping only when the key is strictly greater to stay stable; copy a snapshot each round · Easy
   - 🟡 [[LeetCode 题库/Merge Sort|归并排序题 Merge Sort (NeetCode)]]: 对半拆、递归排、三指针合并，相等取左保证稳定；`subList` 要复制一份 Split in half, sort each half, merge with three pointers, taking the left on ties for stability; copy each `subList` · Medium
+  - 🟡 [[LeetCode 题库/Quick Sort|快速排序题 Quick Sort (NeetCode)]]: 取最右边当基准，`left` 指针把小的换到前面，基准换到 `left` 后递归两边；不稳定 Take the right-most pivot, swap smaller keys forward with a `left` pointer, put the pivot at `left` and recurse on both sides; not stable · Medium
+  - 🟡 [[Sort Colors|75. 颜色分类 Sort Colors]]: 只有三种值，先计数再按顺序写回，O(n)；一遍扫描用荷兰国旗三指针 Only three values, so count them and write back in order, O(n); for one pass, use the Dutch flag's three pointers · Medium
 - 🔙 回溯 Backtracking:
 - ⛰️ 堆 Heap / Top-K:
 - 🏗️ 设计 Design:

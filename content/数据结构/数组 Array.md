@@ -169,6 +169,8 @@ void delete(int[] a, int size, int k) {
 | ✅ [[Climbing Stairs\|70. 爬楼梯 Climbing Stairs]] | 用 `int[n + 1]` 当缓存，下标就是级数 an `int[n + 1]` as a cache, indexed by stair |
 | ✅ [[LeetCode 题库/Merge Sort\|归并排序题 Merge Sort (NeetCode)]] | 按下标读写，复制两半再合并回去 index reads and writes; copy both halves, then merge back |
 | ✅ [[Merge Sorted Array\|88. 合并两个有序数组 Merge Sorted Array]] | 从后往前写，利用末尾的空位原地合并 write from the back, using the free tail to merge in place |
+| ✅ [[LeetCode 题库/Quick Sort\|快速排序题 Quick Sort (NeetCode)]] | 按下标原地交换，不分配新数组 in-place index swaps, no new array |
+| ✅ [[Sort Colors\|75. 颜色分类 Sort Colors]] | 用 `int[3]` 当计数器，下标就是颜色，再覆盖写回 an `int[3]` of counters indexed by color, then overwrite in place |
 
 ## 9. 🔗 相关 Related
 

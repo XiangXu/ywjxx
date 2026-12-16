@@ -187,6 +187,7 @@ class Solution {
 - [[📌 LeetCode 总览]]
 - 🧠 概念 Concepts: [[链表 Linked List|链表 Linked List]]（哑节点拼结果，剩余部分整段接上 a dummy head builds the result; attach the rest in one step） · [[归并排序 Merge Sort|归并排序 Merge Sort]]（把每条链表当成一个元素做归并 merge sort with each list as one element） · [[递归 Recursion|递归 Recursion]]（两分支分治 two-branch divide and conquer） · [[双指针 Two Pointers|双指针 Two Pointers]]（合并时两条链表各一个指针 one pointer per list in the merge） · [[复杂度分析 Big-O|复杂度分析 Big-O]]（对比 O(N log k) 和 O(kN) Compare O(N log k) with O(kN)）
 - 上一题 Previous: [[Merge Sorted Array|88. 合并两个有序数组 Merge Sorted Array]]（两路合并 two-way merge）
+- 下一题 Next: [[LeetCode 题库/Quick Sort|快速排序题 Quick Sort (NeetCode)]]（另一种分治排序：先分区再递归，不用合并 the other divide-and-conquer sort: partition, then recurse, with no merge）
 
 ## 9. 🔁 复习记录 Review Log
 

@@ -213,6 +213,8 @@ public static int[] quickSort(int[] arr, int s, int e) {
   In-place partition is O(1); the recursion stack is O(log n) on average and O(n) in the worst case. Recurse only into the **smaller** side and loop on the larger one to cap it at O(log n) even then.
 - ❌ **不稳定 Not stable:** 远距离交换会打乱相等元素的先后，例如 `[2a 2b 1]` 分区后变成 `[1 2b 2a]`（见 Q3、Q7）。
   Long-distance swaps reorder equal elements; for example `[2a 2b 1]` partitions to `[1 2b 2a]` (see Q3, Q7).
+  题目 [[LeetCode 题库/Quick Sort|快速排序题 Quick Sort (NeetCode)]] 的例 2 里，三个 key 为 9 的元素顺序完全反过来。
+  In that problem's example 2, the three pairs with key 9 come out fully reversed.
 - ✅ **原地 In place:** 不需要归并那样的 O(n) 临时数组。
   No O(n) buffer like merge sort's.
 - ⚡ **快速选择 Quickselect:** 平均 O(n)（n + n/2 + n/4 + … ≈ 2n），最坏 O(n²)。
@@ -306,20 +308,21 @@ public static int[] quickSort(int[] arr, int s, int e) {
 
 ## 9. 🧩 经典题 Practice Problems
 
-| 题目 Problem                         | 练的是什么 What it practices                                                         |
-| ------------------------------------ | ------------------------------------------------------------------------------------ |
-| 912. Sort an Array                   | 手写完整快排；固定基准会超时 write the full quicksort; a fixed pivot times out       |
-| 75. Sort Colors                      | 三路分区（荷兰国旗）一次扫描 three-way partition (Dutch flag) in one pass            |
-| 215. Kth Largest Element in an Array | 快速选择，找下标 `n - k` quickselect for index `n - k`                               |
-| 973. K Closest Points to Origin      | 按距离快速选择前 k 个 quickselect the first k by distance                            |
-| 347. Top K Frequent Elements         | 对频率做快速选择（也可以用堆或桶）quickselect on counts (a heap or buckets work too) |
-| 905. Sort Array By Parity            | 只用一次分区：偶数在前 a single partition: evens first                               |
+| 题目 Problem                                                      | 练的是什么 What it practices                                                                                     |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| ✅ [[LeetCode 题库/Quick Sort\|快速排序题 Quick Sort (NeetCode)]] | 课程的 Lomuto 分区用在键值对上，看出不稳定 the lesson's Lomuto partition on key-value pairs, showing instability |
+| 912. Sort an Array                                                | 手写完整快排；固定基准会超时 write the full quicksort; a fixed pivot times out                                   |
+| ✅ [[Sort Colors\|75. 颜色分类 Sort Colors]]                      | 三路分区（荷兰国旗）一次扫描；我用的是计数 three-way partition (Dutch flag) in one pass; I used counting         |
+| 215. Kth Largest Element in an Array                              | 快速选择，找下标 `n - k` quickselect for index `n - k`                                                           |
+| 973. K Closest Points to Origin                                   | 按距离快速选择前 k 个 quickselect the first k by distance                                                        |
+| 347. Top K Frequent Elements                                      | 对频率做快速选择（也可以用堆或桶）quickselect on counts (a heap or buckets work too)                             |
+| 905. Sort Array By Parity                                         | 只用一次分区：偶数在前 a single partition: evens first                                                           |
 
 ## 10. 🔗 相关 Related
 
 - [[📌 算法总览]]
 - 分治靠递归 Divide and conquer via: [[递归 Recursion|递归 Recursion]]（分区后相信子调用排好两边 trust each call to sort its side after the partition）
 - 分区步骤 The partition step: [[双指针 Two Pointers|双指针 Two Pointers]]（Lomuto 是读写指针，Hoare 是相向指针 Lomuto is read/write pointers, Hoare is opposite pointers）
-- 对比 Compare with: [[归并排序 Merge Sort|归并排序 Merge Sort]]（稳定、最坏 O(n log n)，但要 O(n) 空间 stable and worst-case O(n log n), but O(n) space） · [[插入排序 Insertion Sort|插入排序 Insertion Sort]]（实际实现里用来排小段 used for short ranges in real implementations）
+- 对比 Compare with: [[归并排序 Merge Sort|归并排序 Merge Sort]]（稳定、最坏 O(n log n)，但要 O(n) 空间 stable and worst-case O(n log n), but O(n) space） · [[插入排序 Insertion Sort|插入排序 Insertion Sort]]（实际实现里用来排小段 used for short ranges in real implementations） · [[桶排序 Bucket Sort|桶排序 Bucket Sort]]（不比较，小值域时 O(n + k) no comparisons, O(n + k) for a small range）
 - 数据结构 Data structures: [[数组 Array|数组 Array]]（需要随机访问，所以不适合链表 needs random access, so a poor fit for lists）
 - 复杂度 Complexity: [[复杂度分析 Big-O|复杂度分析 Big-O]]（平均和最坏差别很大的经典例子 the classic case where average and worst differ）

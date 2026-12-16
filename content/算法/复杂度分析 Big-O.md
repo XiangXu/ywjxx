@@ -152,6 +152,8 @@ return -1;                            // 没找到 not found
 | [[LeetCode 题库/Merge Sort\|归并排序题 Merge Sort (NeetCode)]] | O(n log n) | O(n) | log n 层，每层 O(n) log n levels, O(n) each |
 | [[Merge Sorted Array\|88]] | O(m + n) | O(1) | 从后往前写，用上末尾空位 write from the back into the free tail |
 | [[Merge k Sorted Lists\|23]] | O(N log k) | O(log k) | 两两合并 log k 层；逐条合并是 O(kN) Pairwise merging has log k levels; one by one is O(kN) |
+| [[LeetCode 题库/Quick Sort\|快速排序题 Quick Sort (NeetCode)]] | 平均 O(n log n) / 最坏 O(n²) Average O(n log n) / worst O(n²) | 平均 O(log n) / 最坏 O(n) Average O(log n) / worst O(n) | 固定基准遇上有序输入就退化 a fixed pivot degrades on sorted input |
+| [[Sort Colors\|75]] | O(n) | O(1) | 不比较，比较排序的 O(n log n) 下界管不到 no comparisons, so the O(n log n) comparison bound doesn't apply |
 
 ## 6. ⚠️ 常见坑 Common Pitfalls
 
@@ -214,6 +216,7 @@ Every problem is practice for stating complexity (see the table in section 5); t
 - [[插入排序 Insertion Sort|插入排序 Insertion Sort]]（最好 O(n)、最坏 O(n²) Best O(n), worst O(n²)）
 - [[归并排序 Merge Sort|归并排序 Merge Sort]]（最坏情况也不退化 O(n log n) even in the worst case）
 - [[快速排序 Quick Sort|快速排序 Quick Sort]]（平均 O(n log n)、最坏 O(n²) 的经典例子 the classic average O(n log n), worst O(n²) case）
+- [[桶排序 Bucket Sort|桶排序 Bucket Sort]]（O(n + k)，绕开比较排序的下界 O(n + k), sidestepping the comparison-sort bound）
 - [[递归 Recursion|递归 Recursion]]（递归栈的空间 recursion-stack space）
 - [[动态规划 Dynamic Programming|动态规划 Dynamic Programming]]（状态数乘转移数 states times transitions）
 - 数据结构 Data structures: [[数组 Array|数组 Array]] · [[栈 Stack|栈 Stack]] · [[链表 Linked List|链表 Linked List]] · [[队列 Queue|队列 Queue]]
