@@ -19,10 +19,11 @@ npm run format                       # prettier --write
 ## Layout
 
 - `content/`: the vault and **single source of truth**. One folder per topic
-  (`AI 学习库/`, `LeetCode 题库/`, `系统设计/`, `算法/`, `数据结构/`), each with a
+  (`LeetCode 题库/`, `算法/`, `数据结构/`, `系统设计/`), each with a
   `📌 … 总览.md` overview note. `content/index.md` is the homepage.
-  `AI 学习库/` splits into `学习课程 Lessons/` (numbered course lessons) and
-  `延伸专题 Deep Dives/` (side topics), so the sidebar shows them separately.
+  The vault focuses on interview prep: LeetCode, algorithms, data structures and
+  system design. AI notes were removed (Xiang now studies AI from Chip Huyen's
+  _AI Engineering_ book instead); don't add AI/LLM notes unless asked.
 - `content/模板/`: note templates, never published (`ignorePatterns`).
 - `quartz.config.yaml`: site settings, theme, and plugin list/options.
 - `quartz/styles/custom.scss`: all custom styling.
@@ -91,7 +92,7 @@ paste it in verbatim. Rewrite it into a structured study note:
 - **File:** `content/<topic>/<Title>.md`, named in English or Chinese to match the
   folder. Add it to that folder's `📌 … 总览` overview note (one line: emoji, link,
   short summary). Link the previous note's "Related" section to it.
-- **Frontmatter:** `title` (bilingual, `中文 English`, e.g. `提示缓存 Prompt Caching`), `aliases` (Chinese and English names, plus key concepts),
+- **Frontmatter:** `title` (bilingual, `中文 English`, e.g. `栈 Stack`), `aliases` (Chinese and English names, plus key concepts),
   `tags`, `created: YYYY-MM-DD`. Each alias becomes a redirect page at the site root.
 - **Body:** starts with `# <emoji> Title` (Obsidian needs it; the site hides it). Then use
   numbered `##` sections with emoji: TL;DR / `> [!abstract]` one-liner → concepts →
@@ -154,7 +155,7 @@ O(1)` and ``位置 `n` iterations`` are both fine; `是 O(n) for the output` is 
 - Code and code comments stay as they are (comments can stay bilingual).
 - **Escape hatch:** wrap text by hand in `<span lang="zh">…</span><span lang="en">…</span>`
   (or `<div lang="…">` with blank lines around the Markdown) when no shape fits.
-- Notes written in one language (the older AI and system design notes) get a "only in
+- Notes written in one language (the older system design notes) get a "only in
   Chinese / English for now" notice instead. `bilingual: true` / `false` in frontmatter
   overrides the detection.
 - New folder or `📌` overview title? Add its English name to `titles` under
@@ -237,13 +238,13 @@ the live site (see the checks below).
 
 **Keep `enableCaseRedirects: false` on `@quartz-community/alias-redirects`.**
 
-Quartz lowercases slugs (`AI 学习库/Prompt Caching.md` → `ai-学习库/prompt-caching.html`).
+Quartz lowercases slugs (`系统设计/API Design.md` → `系统设计/api-design.html`).
 With case redirects on, the plugin also writes a redirect stub at the original-case path
-(`AI-学习库/Prompt-Caching.html`). It only does this when the build filesystem is
+(`系统设计/API-Design.html`). It only does this when the build filesystem is
 case-sensitive, so it happens on Netlify (Linux) but **never on macOS**. Netlify then
 matches URLs case-insensitively and served the stub at the real lowercase URL. The stub
 redirects to itself, so the page reloaded forever. That broke every note with an
-uppercase letter in its path (all of `AI 学习库/`, `LeetCode 总览`, `Computer Architecture`)
+uppercase letter in its path (e.g. `LeetCode 总览`, `Computer Architecture`)
 and every alias that pointed to them.
 
 Rules that follow from this:

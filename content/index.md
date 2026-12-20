@@ -10,7 +10,6 @@ description: 软件开发学习笔记 · Software development learning notes, on
 ## 学习主题 Topics
 
 > [!topics]
-> - [[📌 AI 学习库总览|🤖 AI 学习库 AI Library]] LLM 基础、解码采样与提示缓存 LLM basics, decoding and sampling, prompt caching
 > - [[📌 LeetCode 总览|🧩 LeetCode 题库]] 按套路分类的题解，带间隔复习状态 Solutions grouped by pattern, with spaced-review status
 > - [[📌 算法总览|🧮 算法 Algorithms]] 排序、二分、递归、贪心、动态规划 Sorting, binary search, recursion, greedy, dynamic programming
 > - [[📌 数据结构总览|🧱 数据结构 Data Structures]] 数组、哈希表、栈与队列、树、堆、图 Arrays, hash maps, stacks and queues, trees, heaps, graphs

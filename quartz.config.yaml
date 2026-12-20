@@ -133,12 +133,10 @@ plugins:
       defaultLanguage: en
       titles:
         首页: Home
-        AI 学习库: AI Library
         LeetCode 题库: LeetCode
         算法: Algorithms
         数据结构: Data Structures
         系统设计: System Design
-        AI 学习库总览: AI Library Overview
         LeetCode 总览: LeetCode Overview
         算法总览: Algorithms Overview
         数据结构总览: Data Structures Overview
@@ -146,7 +144,7 @@ plugins:
   - source: "@quartz-community/explicit-publish"
     enabled: false
   # Case redirects are off: on Netlify's case-sensitive build FS they emit e.g.
-  # `AI-学习库/x.html` next to `ai-学习库/x.html`, and Netlify's case-insensitive
+  # `LeetCode-题库/x.html` next to `leetcode-题库/x.html`, and Netlify's case-insensitive
   # URL matching then serves the stub at the real URL -> infinite refresh loop.
   - source: "@quartz-community/alias-redirects"
     enabled: true
