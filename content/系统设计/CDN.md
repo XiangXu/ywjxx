@@ -224,3 +224,4 @@ They complement each other: the CDN absorbs most static requests, and horizontal
 - [[DNS and URLs|域名系统与 URL 基础 DNS and URLs]]
 - [[HTTP|超文本传输协议 HTTP]]
 - [[📌 系统设计总览|系统设计总览 System Design Overview]]
+- ➡️ 下一篇 Next: [[Proxies and Load Balancers|代理与负载均衡器 Proxies and Load Balancers]]

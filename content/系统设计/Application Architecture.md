@@ -99,6 +99,8 @@ With many servers, the **load balancer** decides **which server gets which reque
   Common strategies: **round robin** (take turns), **least connections** (send to the least busy server), **weighted** (deliberately send more traffic to bigger servers). "Even" depends on what you measure.
 - 负载均衡器本身也可能成为单点故障，所以生产环境通常会部署不止一个。
   The load balancer could itself become a single point of failure, so production setups usually run more than one.
+- 详见 [[Proxies and Load Balancers|代理与负载均衡器 Proxies and Load Balancers]]。
+  More in [[Proxies and Load Balancers|代理与负载均衡器 Proxies and Load Balancers]].
 
 > [!warning] 水平扩展的一个坑 A catch with horizontal scaling
 > 任何请求都可能落到任何一台服务器上，所以服务器应该是**无状态的**：会话这类共享数据要放在数据库或共享缓存里，而不是某台服务器的内存里。
