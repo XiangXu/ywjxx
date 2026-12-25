@@ -260,5 +260,6 @@ Providers also release new versions for **security** reasons, such as rotating o
 ## 12. 🔗 相关 Related
 
 - ⬅️ 上一篇 Previous: [[API Paradigms|API 范式 API Paradigms]]
+- ➡️ 下一篇 Next: [[CDN|内容分发网络 CDN]]
 - [[HTTP|超文本传输协议 HTTP]]
 - [[📌 系统设计总览|系统设计总览 System Design Overview]]
