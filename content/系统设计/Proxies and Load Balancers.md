@@ -71,8 +71,8 @@ flowchart LR
   Decrypts HTTPS at the proxy, so backend servers don't each manage certificates.
 - 🛡️ **保护源站 Shielding the origin:** 隐藏后端 IP，集中做限流、WAF，并吸收部分 DDoS 流量。
   Hides backend IPs, centralizes rate limiting and WAF rules, and absorbs some DDoS traffic.
-- 📦 **缓存与压缩 Caching and compression:** CDN 就是全球分布的反向代理缓存。
-  A CDN is a globally distributed reverse-proxy cache.
+- 📦 **缓存与压缩 Caching and compression:** 缓存常用响应、压缩响应体；CDN 就是全球分布的反向代理缓存。
+  Caches common responses and compresses bodies; a CDN is a globally distributed reverse-proxy cache.
 
 | 维度 Aspect | 正向代理 Forward proxy | 反向代理 Reverse proxy |
 | --- | --- | --- |
@@ -114,7 +114,7 @@ After scaling horizontally there are many servers, and the load balancer decides
 | 维度 Aspect | 四层 Layer 4（传输层 transport） | 七层 Layer 7（应用层 application） |
 | --- | --- | --- |
 | 看什么 Looks at | IP 地址、TCP/UDP 端口 IP addresses, TCP/UDP ports | HTTP 方法、路径、Host、头和 Cookie 等 HTTP method, path, Host, headers, cookies |
-| 能否解密 TLS Decrypts TLS? | 否，直接转发字节流 No, it forwards the byte stream | 是，通常在这里终止 TLS Yes, usually terminates TLS here |
+| 能否解密 TLS Decrypts TLS? | 通常不，直接转发加密字节流（有些也能终止 TLS，如 NLB 的 TLS 监听器） Usually not, it forwards the encrypted byte stream (some can terminate TLS, e.g. an NLB TLS listener) | 是，通常在这里终止 TLS Yes, usually terminates TLS here |
 | 路由能力 Routing | 只能按连接分配 Per connection only | 按内容路由，如 `/api` 和 `/images` 分到不同服务组 Content-based, e.g. `/api` and `/images` go to different pools |
 | 速度 Speed | 更快、开销小 Faster, less overhead | 更慢一些，要解析请求 A bit slower, must parse the request |
 | 例子 Examples | AWS NLB, Google Maglev | AWS ALB, Nginx, HAProxy |
@@ -129,12 +129,12 @@ After scaling horizontally there are many servers, and the load balancer decides
   The load balancer regularly calls an endpoint such as `/health`, pulls a server from the pool after repeated failures, and adds it back once it recovers.
 - 🧍 **单点故障 Single point of failure:** 只有一台负载均衡器时它挂了全站就挂。通常用主备一对（共享虚拟 IP）或多台加 DNS / Anycast；云负载均衡器本身就是分布式的。
   With a single load balancer, the whole site goes down when it does. Usually run an active-passive pair (sharing a virtual IP) or several behind DNS / Anycast; cloud load balancers are distributed already.
-- 🍪 **粘性会话 Sticky sessions:** 七层可以用 Cookie 让同一用户总落到同一台服务器，但会让负载不均、服务器挂了会话就丢。更好的做法是让服务器**无状态**，会话放到 Redis 等共享存储。
-  L7 can use a cookie to pin a user to one server, but it unbalances load and loses the session when that server dies. It's better to keep servers **stateless** and put sessions in shared storage such as Redis.
+- 🍪 **粘性会话 Sticky sessions:** 七层可以用 Cookie（四层只能按源 IP）让同一用户总落到同一台服务器，但会让负载不均、服务器挂了会话就丢。更好的做法是让服务器**无状态**，会话放到 Redis 等共享存储。
+  L7 can use a cookie (L4 only the source IP) to pin a user to one server, but it unbalances load and loses the session when that server dies. It's better to keep servers **stateless** and put sessions in shared storage such as Redis.
 
 > [!tip] Java 类比 Java analogy
-> 轮询就像 `servers.get(counter.getAndIncrement() % servers.size())`（`counter` 是 `AtomicInteger`）；最少连接就像用一个 `PriorityQueue` 按活跃连接数取最小的服务器。
-> Round robin is like `servers.get(counter.getAndIncrement() % servers.size())` (with an `AtomicInteger` counter); least connections is like taking the server with the fewest active connections from a `PriorityQueue`.
+> 轮询就像 `servers.get(Math.floorMod(counter.getAndIncrement(), servers.size()))`（`counter` 是 `AtomicInteger`）；直接用 `%` 的话，计数溢出变负数后会抛 `IndexOutOfBoundsException`。最少连接就像每次取活跃连接数最小的服务器，类似一个按连接数排序的 `PriorityQueue`（计数变化时要重新排序）。
+> Round robin is like `servers.get(Math.floorMod(counter.getAndIncrement(), servers.size()))` (with an `AtomicInteger` counter); a plain `%` throws `IndexOutOfBoundsException` once the counter overflows to negative. Least connections is like always taking the server with the fewest active connections, similar to a `PriorityQueue` ordered by connection count (re-ordered as counts change).
 
 ## 4. ⚠️ 对课程原文的澄清 Clarifications to the Lesson Text
 
@@ -152,8 +152,8 @@ After scaling horizontally there are many servers, and the load balancer decides
   Weights are usually **static values set by operators**, roughly reflecting machine size; they don't follow live load. For dynamic adjustment use weighted least connections or response-time-based balancing.
 - **缺少的内容 What's missing:** 原文没讲健康检查、负载均衡器的单点故障、粘性会话和 TLS 终止，这些都是面试常问点（见第 3.3 节）。
   The lesson skips health checks, the load balancer as a single point of failure, sticky sessions and TLS termination, all common interview topics (see section 3.3).
-- **资源 Resources:** Maglev 是 Google 的软件**四层**负载均衡器，用自己的一致性哈希（Maglev hashing）。开源 Nginx 支持轮询、`least_conn`、`ip_hash` 和 `hash`；按响应时间的 `least_time` 只在商业版 Nginx Plus 里。
-  Maglev is Google's software **L4** load balancer and uses its own consistent hashing (Maglev hashing). Open-source Nginx supports round robin, `least_conn`, `ip_hash` and `hash`; response-time-based `least_time` is only in the commercial Nginx Plus.
+- **资源 Resources:** Maglev 是 Google 的软件**四层**负载均衡器，用自己的一致性哈希（Maglev hashing）。开源 Nginx 支持轮询、`least_conn`、`ip_hash`、`hash` 和 `random` 等；按响应时间的 `least_time` 只在商业版 Nginx Plus 里。
+  Maglev is Google's software **L4** load balancer and uses its own consistent hashing (Maglev hashing). Open-source Nginx supports round robin, `least_conn`, `ip_hash`, `hash`, `random` and more; response-time-based `least_time` is only in the commercial Nginx Plus.
 
 ## 5. 🧩 复习题 Review Questions
 
