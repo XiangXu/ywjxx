@@ -26,8 +26,8 @@ created: 2026-12-25
   Configured by the client; the server only sees the proxy's IP. Used for privacy, caching and access control (company or school filtering).
 - 🏢 **反向代理 Reverse proxy:** 客户端以为它就是服务器；用于负载均衡、TLS 终止、缓存、隐藏源站、限流。CDN 和负载均衡器都是反向代理。
   The client thinks it is the server; used for load balancing, TLS termination, caching, hiding the origin and rate limiting. CDNs and load balancers are both reverse proxies.
-- 🔄 **常见策略 Common strategies:** 轮询、加权轮询、最少连接、按地理位置、哈希（一致性哈希在下一课）。
-  Round robin, weighted round robin, least connections, by location, and hashing (consistent hashing is next lesson).
+- 🔄 **常见策略 Common strategies:** 轮询、加权轮询、最少连接、按地理位置、哈希（见下一篇[[Consistent Hashing|一致性哈希 Consistent Hashing]]）。
+  Round robin, weighted round robin, least connections, by location, and hashing (see the next note, [[Consistent Hashing|Consistent Hashing]]).
 - 🧱 **四层与七层 L4 vs L7:** 四层只看 IP 和端口，快但不懂内容；七层看 HTTP 路径、头、Cookie，灵活但开销更大。
   L4 sees only IPs and ports: fast but content-blind. L7 reads HTTP paths, headers and cookies: flexible but more overhead.
 - ❤️ **别忘了 Don't forget:** 健康检查（不发给挂掉的服务器），以及负载均衡器自身的单点故障问题。
@@ -196,8 +196,8 @@ After scaling horizontally there are many servers, and the load balancer decides
 **Q7.** 按 IP 哈希分配服务器，加一台服务器后会发生什么？ With IP-hash assignment, what happens when you add a server?
 
 > [!success]- 答案 Answer
-> 用 `hash(ip) % N` 时 N 一变，几乎所有用户都会被映射到别的服务器，缓存和会话大面积失效。一致性哈希只让大约 1/N 的键移动，这正是下一课的内容。
-> With `hash(ip) % N`, changing N remaps almost every user to a different server, invalidating caches and sessions widely. Consistent hashing moves only about 1/N of the keys, which is the next lesson.
+> 用 `hash(ip) % N` 时 N 一变，几乎所有用户都会被映射到别的服务器，缓存和会话大面积失效。一致性哈希只让大约 1/N 的键移动，见[[Consistent Hashing|一致性哈希 Consistent Hashing]]。
+> With `hash(ip) % N`, changing N remaps almost every user to a different server, invalidating caches and sessions widely. Consistent hashing moves only about 1/N of the keys; see [[Consistent Hashing|Consistent Hashing]].
 
 ## 6. 🔗 相关 Related
 
@@ -209,3 +209,4 @@ After scaling horizontally there are many servers, and the load balancer decides
 - [[HTTP|超文本传输协议 HTTP]]
 - [[WebSocket|网络套接字协议 WebSocket]]
 - [[📌 系统设计总览|系统设计总览 System Design Overview]]
+- ➡️ 下一篇 Next: [[Consistent Hashing|一致性哈希 Consistent Hashing]]
