@@ -186,5 +186,6 @@ On every request: check the in-process cache → then Redis → then the databas
 
 ## 9. 🔗 相关 Related
 
+- [[Caching|缓存 Caching]]
 - [[📌 系统设计总览|系统设计总览 System Design Overview]]
 - ➡️ 下一篇 Next: [[Application Architecture|应用架构 Application Architecture]]

@@ -8,11 +8,13 @@
 //
 // Order inside a folder: subfolders (A–Z), the 📌 overview note, then notes by
 // `created`, oldest first (newest at the bottom). Notes added on the same day are
-// sorted by title.
+// sorted by title. An optional `sort-date` in the frontmatter overrides `created`
+// for sorting only (e.g. to place a note before an older one).
 import { readdirSync, readFileSync } from "node:fs"
 import { join, relative, sep } from "node:path"
 
 const CREATED = /^created:\s*["']?(\d{4}-\d{2}-\d{2})/m
+const SORT_DATE = /^sort-date:\s*["']?(\d{4}-\d{2}-\d{2})/m
 
 function addedDates(dir) {
   const dates = {}
@@ -22,7 +24,7 @@ function addedDates(dir) {
       if (entry.isDirectory()) visit(path)
       else if (entry.name.endsWith(".md")) {
         const frontmatter = readFileSync(path, "utf8").match(/^---\n([\s\S]*?)\n---/)?.[1]
-        const created = frontmatter?.match(CREATED)?.[1]
+        const created = (frontmatter?.match(SORT_DATE) ?? frontmatter?.match(CREATED))?.[1]
         if (created) dates[relative(dir, path).split(sep).join("/").normalize("NFC")] = created
       }
     }

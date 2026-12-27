@@ -217,7 +217,7 @@ They complement each other: the CDN absorbs most static requests, and horizontal
 
 ## 10. 🔗 相关 Related
 
-- ⬅️ 上一篇 Previous: [[API Design|API 设计 API Design]]
+- ⬅️ 上一篇 Previous: [[Caching|缓存 Caching]]
 - [[Computer Architecture|计算机架构 Computer Architecture]]
 - [[Application Architecture|应用架构 Application Architecture]]
 - [[Design Requirements|设计需求 Design Requirements]]
