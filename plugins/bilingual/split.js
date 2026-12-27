@@ -18,6 +18,8 @@ const HAN = /\p{Script=Han}/u
 const CJK_PUNCT = /[　-〿！-／：-＠［-｀｛-･]/u
 const LETTER = /[A-Za-z]/
 const SPACE = /\s/
+// Emoji, including variation selectors, joiners and keycap digits ("1️⃣").
+const EMOJI_PART = /[\p{Extended_Pictographic}\p{Emoji_Component}]/u
 
 const ch = (p) => (typeof p === "string" ? p : "")
 const isAtom = (p) => p !== undefined && typeof p !== "string"
@@ -26,6 +28,16 @@ const isHanish = (p) => isHan(p) || p?.zh === true
 const isCjk = (p) => isHan(p) || CJK_PUNCT.test(ch(p))
 const isLetter = (p) => LETTER.test(ch(p))
 const isSpace = (p) => SPACE.test(ch(p))
+
+// Index of the first non-space piece, or of an already split label that follows
+// an emoji. The emoji is then shared: "🎯 **命中率 Hit ratio:** 命中次数…".
+function skipToLabel(pieces, from, to) {
+  let start = from
+  while (start < to && isSpace(pieces[start])) start++
+  let k = start
+  while (k < to && (isSpace(pieces[k]) || EMOJI_PART.test(ch(pieces[k])))) k++
+  return k < to && pieces[k].en ? k : start
+}
 
 function count(pieces, from, to, test) {
   let n = 0
@@ -181,7 +193,7 @@ export function splitArrow(pieces, from = 0, to = pieces.length) {
     if (count(pieces, i + 1, to, isCjk) > 0) continue
     if (count(pieces, i + 1, to, isLetter) < 2) continue
     // Skip a leading colon and an already split label (`**最后一段没处理 Forgetting…:**`).
-    let zhFrom = from
+    let zhFrom = skipToLabel(pieces, from, i)
     while (zhFrom < i && (/[\s:：]/.test(ch(pieces[zhFrom])) || pieces[zhFrom]?.en)) zhFrom++
     return [
       { from: zhFrom, to: i, lang: "zh" },
@@ -256,11 +268,17 @@ export function splitLine(pieces, from, to, mode) {
     // introduces the English line that follows.
     const label = splitLabel(pieces, from, to)
     if (label) return [...label.spans, { from: label.colon + 1, to, lang: "zh" }]
-    let k = from
-    while (k < to && isSpace(pieces[k])) k++
+    const k = skipToLabel(pieces, from, to)
     if (isAtom(pieces[k]) && pieces[k].en) {
-      if (/[:：]/.test(ch(pieces[k + 1]))) k++
-      return [{ from: k + 1, to, lang: "zh" }]
+      // The colon may come after a note: "💾 **磁盘 Disk** (HDD/SSD): 容量巨大…"
+      let end = k
+      for (let i = k + 1; i < to && !isHan(pieces[i]); i++) {
+        if (/[:：]/.test(ch(pieces[i]))) {
+          end = i
+          break
+        }
+      }
+      return [{ from: end + 1, to, lang: "zh" }]
     }
     // An English-only label before the Chinese stays too: "🗄️ Space: O(capacity)。翻倍…"
     for (let i = k; i < to && !isHan(pieces[i]); i++) {

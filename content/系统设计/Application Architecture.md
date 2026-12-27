@@ -27,7 +27,7 @@ created: 2026-10-17
   The user's side, usually a web browser that sends requests and renders the HTML/CSS/JavaScript it gets back. With many users, one server's CPU, RAM, disk, or network becomes a **bottleneck** (see [[Computer Architecture|计算机架构 Computer Architecture]]).
 - 📈 **扩展 Scaling:** **垂直** = 换一台更大的机器；**水平** = 在**负载均衡器**后面加更多机器。
   **Vertical** = a bigger machine; **horizontal** = more machines behind a **load balancer**.
-- 🔌 **外部 API External APIs:** 服务器会调用其他服务，比如用 Stripe 处理支付。对外部服务来说，你的服务器就是客户端。
+- 🔌 **外部接口 External APIs:** 服务器会调用其他服务，比如用 Stripe 处理支付。对外部服务来说，你的服务器就是客户端。
   Servers call other services, such as Stripe for payments. To the external service, your server is the client.
 - 🔍 **可观测性 Observability:** **日志**告诉你*发生了什么*，**指标**告诉你*系统状态如何*，**告警**告诉你*什么时候该看*。
   **Logs** say *what happened*, **metrics** say *how the system is doing*, **alerts** tell you *when to look*.
