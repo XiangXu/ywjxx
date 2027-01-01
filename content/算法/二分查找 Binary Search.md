@@ -26,11 +26,11 @@ publish: true
 **猜数字 Guess the number:** 朋友在 1 到 100 里想一个数，每次告诉你猜大了、猜小了还是猜中了。每次都猜中间，最多 7 次就能猜中。
 A friend picks a number from 1 to 100 and says whether each guess is too big, too small or correct. Always guess the middle and you need at most 7 guesses.
 
-| 类型 Type                     | 搜索空间 Search space                    | 怎么判断 How you check a guess                              | 例子 Example             |
-| ----------------------------- | ---------------------------------------- | ----------------------------------------------------------- | ------------------------ |
-| 数组二分 Search an array      | 有序数组的下标 indices of a sorted array | 比较 `nums[mid]` 和目标 compare `nums[mid]` with the target | 704. Binary Search       |
-| 值域二分 Search a range       | 一段整数 a range of integers             | 调用给定的函数或算式 call a given API or evaluate a formula | 374. Guess Number        |
-| 答案二分 Search on the answer | 所有可能的答案 every possible answer     | 自己写可行性检查 write your own feasibility check           | 875. Koko Eating Bananas |
+| 类型 Type                     | 搜索空间 Search space                    | 怎么判断 How you check a guess                              | 例子 Example                                                     |
+| ----------------------------- | ---------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------- |
+| 数组二分 Search an array      | 有序数组的下标 indices of a sorted array | 比较 `nums[mid]` 和目标 compare `nums[mid]` with the target | 704. Binary Search                                               |
+| 值域二分 Search a range       | 一段整数 a range of integers             | 调用给定的函数或算式 call a given API or evaluate a formula | [[Guess Number Higher or Lower\|374. 猜数字大小 Guess Number]]   |
+| 答案二分 Search on the answer | 所有可能的答案 every possible answer     | 自己写可行性检查 write your own feasibility check           | [[Koko Eating Bananas\|875. 爱吃香蕉的珂珂 Koko Eating Bananas]] |
 
 > [!important] 真正的前提 The real requirement
 > 关键是**单调性**：猜一次就能确定答案在哪一边。有序数组只是最常见的单调例子。
@@ -115,7 +115,7 @@ static int firstTrue(int low, int high, IntPredicate works) {
 }
 ```
 
-> [!example]- 答案二分 Search on the answer: 875. Koko Eating Bananas
+> [!example]- 答案二分 Search on the answer: [[Koko Eating Bananas|875. 爱吃香蕉的珂珂 Koko Eating Bananas]]
 > 速度越快，用的小时越少，所以“能在 `h` 小时内吃完”是单调的。在 1 到最大堆之间找第一个可行的速度。
 > A faster speed never takes more hours, so "finishes within `h` hours" is monotonic. Find the first speed that works between 1 and the largest pile.
 >
@@ -132,10 +132,14 @@ static int firstTrue(int low, int high, IntPredicate works) {
 > }
 > ```
 
-| 模板 Template      | 循环条件 Loop | 丢弃方式 Updates                  | 返回 Returns                         |
-| ------------------ | ------------- | --------------------------------- | ------------------------------------ |
-| 准确值 Exact value | `low <= high` | `high = mid - 1`, `low = mid + 1` | 在循环里返回 inside the loop         |
-| 边界 Boundary      | `low < high`  | `high = mid`, `low = mid + 1`     | 循环结束后返回 after the loop: `low` |
+| 模板 Template              | 循环条件 Loop | 丢弃方式 Updates                             | 返回 Returns                         |
+| -------------------------- | ------------- | -------------------------------------------- | ------------------------------------ |
+| 准确值 Exact value         | `low <= high` | `high = mid - 1`, `low = mid + 1`            | 在循环里返回 inside the loop         |
+| 边界 Boundary              | `low < high`  | `high = mid`, `low = mid + 1`                | 循环结束后返回 after the loop: `low` |
+| 记录答案 Record the answer | `low <= high` | `ans = mid; high = mid - 1`, `low = mid + 1` | 循环结束后返回 after the loop: `ans` |
+
+记录答案是边界写法的另一种形式（[[Koko Eating Bananas|875. 爱吃香蕉的珂珂 Koko Eating Bananas]] 用的就是它）：可行的值先存起来，就可以放心排除。
+Recording the answer is another form of the boundary search, used in [[Koko Eating Bananas|875. 爱吃香蕉的珂珂 Koko Eating Bananas]]: once a working value is saved, it's safe to drop it from the range.
 
 ## 5. ⏱️ 复杂度 Complexity
 
@@ -155,8 +159,8 @@ n is the size of the search space, `high - low + 1`, and C is the cost of one ch
 
 ## 6. ⚠️ 常见坑 Common Pitfalls
 
-- **整数溢出 Integer overflow:** `(low + high) / 2` 在上限接近 2³¹ − 1 时会溢出（374 就会），改用 `low + (high - low) / 2`。
-  `(low + high) / 2` overflows when the limit is near 2³¹ − 1 (as in 374); use `low + (high - low) / 2`.
+- **整数溢出 Integer overflow:** `(low + high) / 2` 在上限接近 2³¹ − 1 时会溢出（[[Guess Number Higher or Lower|374]] 就会），改用 `low + (high - low) / 2`。
+  `(low + high) / 2` overflows when the limit is near 2³¹ − 1 (as in [[Guess Number Higher or Lower|374]]); use `low + (high - low) / 2`.
 - **返回值含义相反 Flipped return values:** 先看清接口。力扣 374 的 `guess(num)` 在猜**大**了时返回 `-1`，和本文的 `isCorrect` 正好相反。
   Read the API first. In LeetCode 374, `guess(num)` returns `-1` when your guess is too **big**, the opposite of `isCorrect` here.
 - **死循环 Infinite loops:** `high = mid` 要配 `low < high`；如果写 `low = mid`，中点必须向上取整，即 `low + (high - low + 1) / 2`。
@@ -205,14 +209,14 @@ n is the size of the search space, `high - low + 1`, and C is the cost of one ch
 
 ## 8. 🧩 经典题 Practice Problems
 
-| 题目 Problem                                  | 练的是什么 What it practices                                                                                 | 难度 Difficulty |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------- |
-| 704. Binary Search                            | 有序数组上的准确值模板 the exact-value template on a sorted array                                            | Easy            |
-| 374. Guess Number Higher or Lower             | 和本课的猜数字一样，注意返回值和溢出 the guessing game from this lesson; mind the return values and overflow | Easy            |
-| 278. First Bad Version                        | 边界模板 the boundary template                                                                               | Easy            |
-| 69. Sqrt(x)                                   | 找最后一个可行值 find the last value that works                                                              | Easy            |
-| 875. Koko Eating Bananas                      | 答案二分 search on the answer                                                                                | Medium          |
-| 1011. Capacity To Ship Packages Within D Days | 答案二分，下限是最重的包裹 search on the answer; the lower bound is the heaviest package                     | Medium          |
+| 题目 Problem                                                                      | 练的是什么 What it practices                                                                                 | 难度 Difficulty |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------- |
+| 704. Binary Search                                                                | 有序数组上的准确值模板 the exact-value template on a sorted array                                            | Easy            |
+| ✅ [[Guess Number Higher or Lower\|374. 猜数字大小 Guess Number Higher or Lower]] | 和本课的猜数字一样，注意返回值和溢出 the guessing game from this lesson; mind the return values and overflow | Easy            |
+| ✅ [[First Bad Version\|278. 第一个错误的版本 First Bad Version]]                 | 边界模板 the boundary template                                                                               | Easy            |
+| 69. Sqrt(x)                                                                       | 找最后一个可行值 find the last value that works                                                              | Easy            |
+| ✅ [[Koko Eating Bananas\|875. 爱吃香蕉的珂珂 Koko Eating Bananas]]               | 答案二分 search on the answer                                                                                | Medium          |
+| 1011. Capacity To Ship Packages Within D Days                                     | 答案二分，下限是最重的包裹 search on the answer; the lower bound is the heaviest package                     | Medium          |
 
 ## 9. 🔗 相关 Related
 

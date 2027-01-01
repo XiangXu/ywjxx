@@ -207,6 +207,8 @@ Every problem is practice for stating complexity (see the table in section 5); t
 - ✅ [[Implement Stack using Queues|225. 用队列实现栈 Implement Stack using Queues]]: 每次压入都转全部元素，O(n) 不能均摊 Every push rotates everything, so O(n) doesn't amortize
 - ✅ [[Insertion Sort|插入排序题 Insertion Sort (NeetCode)]]: 最好 O(n)、最坏 O(n²) Best O(n), worst O(n²)
 - ✅ [[Climbing Stairs|70. 爬楼梯 Climbing Stairs]]: 时间 O(2ⁿ) → O(n)，空间 O(n) → O(1) Time O(2ⁿ) → O(n), space O(n) → O(1)
+- ✅ [[Guess Number Higher or Lower|374. 猜数字大小 Guess Number Higher or Lower]]: 每次丢一半，最多 31 次 Discard half each time, at most 31 guesses
+- ✅ [[Koko Eating Bananas|875. 爱吃香蕉的珂珂 Koko Eating Bananas]]: 每次判断要扫一遍数组，所以是 O(m · log max) Each check scans the array, so it's O(m · log max)
 - 704. Binary Search: O(log n) 的标准例子 the textbook O(log n) example
 
 ## 9. 🔗 相关 Related

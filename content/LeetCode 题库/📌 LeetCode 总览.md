@@ -34,6 +34,9 @@ created: 2026-10-15
   - 🟡 [[Merge k Sorted Lists|23. 合并 K 个升序链表 Merge k Sorted Lists]]: 像归并排序一样对半分治，两两用第 21 题合并，O(N log k) Divide and conquer like merge sort, merging pairs with problem 21, O(N log k) · Hard
 - 🪟 滑动窗口 Sliding Window:
 - 🔍 二分查找 Binary Search:
+  - 🟡 [[Guess Number Higher or Lower|374. 猜数字大小 Guess Number Higher or Lower]]: 对 1 到 n 的值域二分，按反馈丢掉一半；注意返回值方向和中点溢出 Binary search the range 1 to n, dropping half on each reply; watch the return value's direction and midpoint overflow · Easy
+  - 🟡 [[First Bad Version|278. 第一个错误的版本 First Bad Version]]: 找第一个坏版本，坏的留着、好的排除 Find the first bad version: keep `mid` when it's bad, drop it when it's good · Easy
+  - 🟡 [[Koko Eating Bananas|875. 爱吃香蕉的珂珂 Koko Eating Bananas]]: 对答案二分：试一个速度，算总小时数，来得及就试更慢的 Binary search on the answer: try a speed, add up the hours, and go slower if it fits · Medium
 - 🌳 树 Trees / DFS / BFS:
 - 🕸️ 图 Graphs:
 - 🧠 动态规划 Dynamic Programming:

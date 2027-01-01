@@ -168,6 +168,7 @@ class Solution {
 - [[📌 LeetCode 总览]]
 - 🧠 概念 Concepts: [[桶排序 Bucket Sort|桶排序 Bucket Sort]]（每个值一个桶的计数排序 counting sort, one bucket per value） · [[数组 Array|数组 Array]]（计数数组，下标就是值 a count array indexed by value） · [[快速排序 Quick Sort|快速排序 Quick Sort]]（荷兰国旗是三路分区 the Dutch flag is a three-way partition） · [[双指针 Two Pointers|双指针 Two Pointers]]（荷兰国旗的三指针 the Dutch flag's three pointers） · [[复杂度分析 Big-O|复杂度分析 Big-O]]（不比较，所以能 O(n) no comparisons, so O(n) is possible）
 - 上一题 Previous: [[LeetCode 题库/Quick Sort|快速排序题 Quick Sort (NeetCode)]]（三路分区的出处 where the three-way partition comes from）
+- 下一题 Next: [[Guess Number Higher or Lower|374. 猜数字大小 Guess Number Higher or Lower]]（第一道二分查找题 the first binary search problem）
 
 ## 9. 🔁 复习记录 Review Log
 
