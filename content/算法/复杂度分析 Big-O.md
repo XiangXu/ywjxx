@@ -44,7 +44,7 @@ publish: true
 | 复杂度 Class | 名字 Name | 例子 Example |
 | --- | --- | --- |
 | O(1) | 常数 constant | 数组按下标访问 array index, `HashMap.get`（平均 average） |
-| O(log n) | 对数 logarithmic | 二分查找 binary search |
+| O(log n) | 对数 logarithmic | [[二分查找 Binary Search\|二分查找 binary search]] |
 | O(n) | 线性 linear | [[一次遍历 One Pass\|一次遍历 one pass]] · [[双指针 Two Pointers\|双指针 two pointers]] |
 | O(n log n) | 线性对数 linearithmic | [[归并排序 Merge Sort\|归并排序 merge sort]], `Arrays.sort` |
 | O(n²) | 平方 quadratic | 两层循环 nested loops, 冒泡排序 bubble sort |
@@ -218,5 +218,6 @@ Every problem is practice for stating complexity (see the table in section 5); t
 - [[快速排序 Quick Sort|快速排序 Quick Sort]]（平均 O(n log n)、最坏 O(n²) 的经典例子 the classic average O(n log n), worst O(n²) case）
 - [[桶排序 Bucket Sort|桶排序 Bucket Sort]]（O(n + k)，绕开比较排序的下界 O(n + k), sidestepping the comparison-sort bound）
 - [[递归 Recursion|递归 Recursion]]（递归栈的空间 recursion-stack space）
+- [[二分查找 Binary Search|二分查找 Binary Search]]（每次丢一半，对数时间 discard half each step, logarithmic time）
 - [[动态规划 Dynamic Programming|动态规划 Dynamic Programming]]（状态数乘转移数 states times transitions）
 - 数据结构 Data structures: [[数组 Array|数组 Array]] · [[栈 Stack|栈 Stack]] · [[链表 Linked List|链表 Linked List]] · [[队列 Queue|队列 Queue]]
