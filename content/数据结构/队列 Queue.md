@@ -206,4 +206,5 @@ In BFS each node is enqueued and dequeued at most once, so the total is O(V + E)
 - [[📌 数据结构总览]]
 - 对照 Compare with: [[栈 Stack|栈 Stack]]（后进先出 LIFO）
 - 底层实现 Built on: [[数组 Array|数组 Array]]（环形数组 a circular array） 或 or [[链表 Linked List|链表 Linked List]]（加尾指针 with a tail pointer）
+- 用在 Used by: [[二叉树 Binary Tree|二叉树 Binary Tree]]（层序遍历 level-order traversal）
 - 算法 Algorithms: [[一次遍历 One Pass|一次遍历 One Pass]]（`i % n` 绕回 wrapping around） · [[复杂度分析 Big-O|复杂度分析 Big-O]]（均摊扩容 amortized resizing）

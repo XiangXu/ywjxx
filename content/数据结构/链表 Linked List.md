@@ -258,5 +258,5 @@ while (fast != null && fast.next != null) {
 
 - [[📌 数据结构总览]]
 - 对比 Compare with: [[数组 Array|数组 Array]]（连续内存 vs 分散节点 contiguous vs scattered）
-- 数据结构 Data structures: [[栈 Stack|栈 Stack]]（可以用链表实现 can be linked-list-backed）
+- 数据结构 Data structures: [[栈 Stack|栈 Stack]]（可以用链表实现 can be linked-list-backed） · [[二叉树 Binary Tree|二叉树 Binary Tree]]（每个节点有两个指针 two pointers per node）
 - 算法 Algorithms: [[递归 Recursion|递归 Recursion]]（链表天然是递归结构 a list is a node plus a smaller list） · [[双指针 Two Pointers|双指针 Two Pointers]]（快慢指针 fast/slow） · [[复杂度分析 Big-O|复杂度分析 Big-O]]

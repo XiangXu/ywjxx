@@ -184,7 +184,7 @@ int fib(int n, int[] memo) {          // memo 长度 n + 1，初始全 0 memo ha
 
 - [[📌 算法总览]]
 - 运行机制 How it runs: [[栈 Stack|栈 Stack]]（调用栈 the call stack；递归可以改成显式栈 recursion can become an explicit stack）
-- 数据结构 Data structures: [[链表 Linked List|链表 Linked List]]（天然递归的结构 a naturally recursive structure）
+- 数据结构 Data structures: [[链表 Linked List|链表 Linked List]]（天然递归的结构 a naturally recursive structure） · [[二叉树 Binary Tree|二叉树 Binary Tree]]（根加两棵子树 a root plus two subtrees）
 - 复杂度 Complexity: [[复杂度分析 Big-O|复杂度分析 Big-O]]（递归栈也算空间 the recursion stack counts as space）
 - 对比 Compare with: [[一次遍历 One Pass|一次遍历 One Pass]]（206 的迭代写法 iterative version）
 - 分治 Divide and conquer: [[归并排序 Merge Sort|归并排序 Merge Sort]]（拆两半、各自递归、再合并 split, recurse on each half, merge） · [[快速排序 Quick Sort|快速排序 Quick Sort]]（先分区、再递归两边 partition first, then recurse on both sides）
