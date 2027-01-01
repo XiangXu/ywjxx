@@ -247,6 +247,7 @@ One extremely popular key still lands on one server. Handle it with replicas, a 
 ## 9. 🔗 相关 Related
 
 - ⬅️ 上一篇 Previous: [[Proxies and Load Balancers|代理与负载均衡器 Proxies and Load Balancers]]
+- ➡️ 下一篇 Next: [[SQL Databases|关系型数据库 SQL Databases]]
 - [[Caching|缓存 Caching]]
 - [[CDN|内容分发网络 CDN]]
 - [[Application Architecture|应用架构 Application Architecture]]
