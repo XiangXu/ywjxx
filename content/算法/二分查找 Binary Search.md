@@ -69,7 +69,40 @@ A friend picks a number from 1 to 100 and says whether each guess is too big, to
 
 ## 4. 💻 模板代码 Code Template
 
-### 4.1 找准确值 Find the exact value
+### 4.1 在有序数组里找 Search a sorted array
+
+像查字典一样：翻到中间，再决定往前还是往后翻。找到就返回下标，找不到返回 `-1`。
+It's like looking up a word in a dictionary: open the middle, then go left or right. Return the index if found, or `-1` if not.
+
+```java
+static int binarySearch(int[] arr, int target) {
+    int left = 0, right = arr.length - 1;       // 两端都包含 both ends inclusive
+    while (left <= right) {
+        int mid = left + (right - left) / 2;    // 偶数个时取偏左的 lower middle when even
+        if (arr[mid] < target) {
+            left = mid + 1;                     // 去右半边 go right
+        } else if (arr[mid] > target) {
+            right = mid - 1;                    // 去左半边 go left
+        } else {
+            return mid;
+        }
+    }
+    return -1;                                  // left > right：不存在 not found
+}
+```
+
+> [!example] 跟踪 Trace: `arr = [1,2,3,4,5,6,7,8]`
+>
+> | 目标 Target | 每轮的范围 → 中点 Each round: range → `mid`        | 结果 Result                               |
+> | ----------- | -------------------------------------------------- | ----------------------------------------- |
+> | `5`         | `[0,7]` → 3, `[4,7]` → 5, `[4,4]` → 4              | 找到 found: `4`                           |
+> | `9`         | `[0,7]` → 3, `[4,7]` → 5, `[6,7]` → 6, `[7,7]` → 7 | 不存在 not found: `left = 8`, `right = 7` |
+
+> [!tip] 找不到时 When it's not found
+> 循环结束后，`left` 正好是目标应该插入的位置（35. Search Insert Position）。Java 自带的 `Arrays.binarySearch` 找不到时返回 `-(插入位置) - 1`，不是固定的 `-1`。
+> After the loop, `left` is exactly where the target would be inserted (35. Search Insert Position). Java's built-in `Arrays.binarySearch` returns `-(insertion point) - 1` when the target is missing, not always `-1`.
+
+### 4.2 在值域里找准确值 Find the exact value in a range
 
 ```java
 // 1: n 太大 too big, -1: n 太小 too small, 0: 正好 correct
@@ -94,7 +127,7 @@ static int binarySearch(int low, int high) {
 }
 ```
 
-### 4.2 找边界 Find the boundary
+### 4.3 找边界 Find the boundary
 
 很多题的反馈只有“行”或“不行”，要找**第一个可行的值**。这时 `mid` 可行也不能丢掉，因为它可能就是答案。
 Many problems only answer "works" or "doesn't", and you want the **first value that works**. When `mid` works you can't discard it, because it may be the answer.
@@ -171,6 +204,10 @@ n is the size of the search space, `high - low + 1`, and C is the cost of one ch
   If the answer lies outside `[low, high]` you can't find it, and the boundary template returns a wrong value instead of `-1`.
 - **判断函数里溢出 Overflow inside the check:** 例如 69 题的 `mid * mid`，先转成 `long`。
   For example `mid * mid` in problem 69: cast to `long` first.
+- **重复元素 Duplicates:** 有重复时，准确值模板返回的不一定是第一个。要找第一个或最后一个，用边界模板（34）。
+  With duplicates, the exact-value template may not return the first match. To find the first or last one, use the boundary template (34).
+- **数组没排序 Unsorted array:** 结果不可靠。只查一次时，直接线性扫描 O(n) 比先排序更划算。
+  The result is unreliable. For a single lookup, an O(n) scan beats sorting first.
 
 > [!warning] 对原文的更正 Clarifications to the lesson text
 >
@@ -180,6 +217,10 @@ n is the size of the search space, `high - low + 1`, and C is the cost of one ch
 >   The lesson calls `isCorrect(mid)` up to twice per round. The check may be expensive, so store the result and call it once.
 > - **复杂度 Complexity:** 原文的 O(log n) 假设判断是常数时间，否则要乘上判断的代价。
 >   The lesson's O(log n) assumes a constant-time check; otherwise multiply by the cost of the check.
+> - **和归并排序的类比 The merge sort comparison:** 数组课说两者的工作很像，其实只是对半拆的**层数**一样。二分每层只看一个元素，所以是 O(log n)；归并每层要处理全部元素，所以是 O(n log n)。
+>   The array lesson says the work is very similar, but only the **number of halvings** matches. Binary search looks at one element per level, giving O(log n); merge sort processes every element per level, giving O(n log n).
+> - **值域也有目标 A range still has a target:** 数组课说值域二分没有明确的目标，其实目标存在，只是藏在判断函数后面。
+>   The array lesson says a range search has no specific target. There is one; it's just hidden behind the check.
 
 ## 7. ❓ 复习题 Review Questions
 
@@ -207,6 +248,12 @@ n is the size of the search space, `high - low + 1`, and C is the cost of one ch
 > 题目求最小或最大的可行值；给定一个候选值，检查它是否可行很容易；并且可行性单调，从某个值开始全都可行（或全都不可行）。
 > It asks for the smallest or largest value that works, checking one candidate is easy, and feasibility is monotonic: from some value on, everything works (or everything fails).
 
+**Q5.** 为什么数组二分的循环条件是 `left <= right`？ Why does the array version loop while `left <= right`?
+
+> [!success]- 答案 Answer
+> 两端都包含在范围里，所以 `left == right` 时还剩一个元素没检查。写成 `<` 会漏掉它，例如在 `[5]` 里找 5 会错误地返回 `-1`。
+> Both ends are inclusive, so when `left == right` one element is still unchecked. With `<` you'd skip it: searching for 5 in `[5]` would wrongly return `-1`.
+
 ## 8. 🧩 经典题 Practice Problems
 
 | 题目 Problem                                                                      | 练的是什么 What it practices                                                                                 | 难度 Difficulty |
@@ -214,6 +261,8 @@ n is the size of the search space, `high - low + 1`, and C is the cost of one ch
 | 704. Binary Search                                                                | 有序数组上的准确值模板 the exact-value template on a sorted array                                            | Easy            |
 | ✅ [[Guess Number Higher or Lower\|374. 猜数字大小 Guess Number Higher or Lower]] | 和本课的猜数字一样，注意返回值和溢出 the guessing game from this lesson; mind the return values and overflow | Easy            |
 | ✅ [[First Bad Version\|278. 第一个错误的版本 First Bad Version]]                 | 边界模板 the boundary template                                                                               | Easy            |
+| 35. Search Insert Position                                                        | 找不到时返回 `left` Return `left` when it's missing                                                          | Easy            |
+| 34. Find First and Last Position                                                  | 有重复元素，两次边界二分 duplicates, so two boundary searches                                                | Medium          |
 | 69. Sqrt(x)                                                                       | 找最后一个可行值 find the last value that works                                                              | Easy            |
 | ✅ [[Koko Eating Bananas\|875. 爱吃香蕉的珂珂 Koko Eating Bananas]]               | 答案二分 search on the answer                                                                                | Medium          |
 | 1011. Capacity To Ship Packages Within D Days                                     | 答案二分，下限是最重的包裹 search on the answer; the lower bound is the heaviest package                     | Medium          |
